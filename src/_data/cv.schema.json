@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://christianhain.com/specs/cv.schema.json",
+  "title": "CV JSON:API Schema",
+  "description": "A JSON Schema for a CV/Resume following JSON:API specifications. Note: Standard JSON:API field names (type, title, description) may trigger false-positive 'Incompatible types' warnings in some IDEs due to internal heuristics. Use '$schema': './cv.schema.json' in data files to ensure correct validation.",
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "jsonapi": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "data": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/resource"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        }
+      ]
+    },
+    "included": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "meta": {
+      "type": "object"
+    },
+    "links": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "person",
+            "skill",
+            "skill-group",
+            "experience",
+            "education",
+            "award",
+            "certification"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "title": { "type": "string" },
+            "description": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "text": { "type": "string" },
+                    "links": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": { "type": "string" },
+                          "href": { "type": "string", "format": "uri" },
+                          "title": { "type": "string" },
+                          "rel": { "type": "string" },
+                          "target": { "type": "string" }
+                        },
+                        "required": ["text", "href"]
+                      }
+                    }
+                  },
+                  "required": ["text"]
+                }
+              ]
+            },
+            "level": { "type": "string" },
+            "category": { "type": "string" },
+            "organization": { "type": "string" },
+            "location": { "type": "string" },
+            "startDate": { "type": "string", "format": "date" },
+            "endDate": {
+              "oneOf": [
+                { "type": "string", "format": "date" },
+                { "type": "null" }
+              ]
+            },
+            "url": {
+              "oneOf": [
+                { "type": "string", "format": "uri" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "href": { "type": "string", "format": "uri" },
+                    "title": { "type": "string" },
+                    "rel": { "type": "string" },
+                    "target": { "type": "string" }
+                  },
+                  "required": ["href"]
+                }
+              ]
+            },
+            "image": {
+              "type": "object",
+              "properties": {
+                "url": { "type": "string", "format": "uri" },
+                "alt": { "type": "string" },
+                "width": { "type": "integer" },
+                "height": { "type": "integer" }
+              },
+              "required": ["url", "alt"]
+            },
+            "highlights": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": { "type": "string" },
+                      "links": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": { "type": "string" },
+                            "href": { "type": "string", "format": "uri" },
+                            "title": { "type": "string" },
+                            "rel": { "type": "string" },
+                            "target": { "type": "string" }
+                          },
+                          "required": ["text", "href"]
+                        }
+                      }
+                    },
+                    "required": ["text"]
+                  }
+                ]
+              }
+            },
+            "year": { "type": "string" }
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "properties": {
+            "skills": { "$ref": "#/$defs/relationship" },
+            "skill-groups": { "$ref": "#/$defs/relationship" },
+            "experiences": { "$ref": "#/$defs/relationship" },
+            "education": { "$ref": "#/$defs/relationship" },
+            "awards": { "$ref": "#/$defs/relationship" },
+            "certifications": { "$ref": "#/$defs/relationship" },
+            "person": { "$ref": "#/$defs/relationship" }
+          }
+        },
+        "links": {
+          "type": "object"
+        },
+        "meta": {
+          "type": "object"
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "links": { "type": "object" },
+        "data": {
+          "oneOf": [
+            { "$ref": "#/$defs/resourceIdentifier" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/$defs/resourceIdentifier" }
+            }
+          ]
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "text": { "type": "string" },
+                    "links": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": { "type": "string" },
+                          "href": { "type": "string", "format": "uri" },
+                          "title": { "type": "string" },
+                          "rel": { "type": "string" },
+                          "target": { "type": "string" }
+                        },
+                        "required": ["text", "href"]
+                      }
+                    }
+                  },
+                  "required": ["text"]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "resourceIdentifier": {
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "type": "string" }
+      }
+    }
+  }
+}

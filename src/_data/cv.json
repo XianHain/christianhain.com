@@ -1,0 +1,1673 @@
+{
+  "$schema": "./cv.schema.json",
+  "jsonapi": {
+    "version": "1.1"
+  },
+  "data": {
+    "type": "person",
+    "id": "christian-hain",
+    "attributes": {
+      "name": "Christian Hain",
+      "title": "Principal Software Engineer",
+      "description": "16+ years in web U.I. design, U.X. enhancement, and team building. Expert in e-commerce, enterprise site redesigns, and development best practices.",
+      "qualifications": [
+        "16+ years of experience with web-based U.I. design, development, U.X. enhancement, usability and accessibility, automated testing, leadership, team building, and mentoring",
+        "Industry experience in fintech SaaS, e-commerce, news and entertainment, transportation, construction, and specialty products",
+        "Seven enterprise-level site rewrites, four enterprise-level redesigns (reskinning or piecemeal upgrades), nine small-business or charity builds, three internal web tools, one greenfield SaaS product, one NPM Package distro, and one portfolio site including A.I. agents, three-tier web applications, microservices, single-page apps, and brochure sites",
+        "Experienced in leading and training cross-functional teams to deliver best-in-class software with meaningful artifacts (clean commit log, diagrams, decision docs, C.O.E.s)"
+      ]
+    },
+    "relationships": {
+      "skill-groups": {
+        "data": [
+          { "type": "skill-group", "id": "preferred-languages" },
+          { "type": "skill-group", "id": "javascript-libraries" },
+          { "type": "skill-group", "id": "javascript-test-frameworks" },
+          { "type": "skill-group", "id": "css" },
+          { "type": "skill-group", "id": "templating-languages-cms" },
+          { "type": "skill-group", "id": "saas" },
+          { "type": "skill-group", "id": "databases" },
+          { "type": "skill-group", "id": "software-development-tools" },
+          { "type": "skill-group", "id": "agentic-development-tools" },
+          { "type": "skill-group", "id": "methodologies" },
+          { "type": "skill-group", "id": "documentation" },
+          { "type": "skill-group", "id": "ui-ux" },
+          { "type": "skill-group", "id": "misc" }
+        ]
+      },
+      "skills": {
+        "data": [
+          { "type": "skill", "id": "ecmascript-javascript" },
+          { "type": "skill", "id": "html" },
+          { "type": "skill", "id": "css" },
+          { "type": "skill", "id": "lit-web-components" },
+          { "type": "skill", "id": "typescript" },
+          { "type": "skill", "id": "storybook" },
+          { "type": "skill", "id": "lerna" },
+          { "type": "skill", "id": "react" },
+          { "type": "skill", "id": "deno" },
+          { "type": "skill", "id": "nextjs" },
+          { "type": "skill", "id": "rollup" },
+          { "type": "skill", "id": "webpack" },
+          { "type": "skill", "id": "vite" },
+          { "type": "skill", "id": "web-test-runner" },
+          { "type": "skill", "id": "mocha" },
+          { "type": "skill", "id": "jest" },
+          { "type": "skill", "id": "vitest" },
+          { "type": "skill", "id": "sass-scss" },
+          { "type": "skill", "id": "tailwind" },
+          { "type": "skill", "id": "css-modules" },
+          { "type": "skill", "id": "jss" },
+          { "type": "skill", "id": "11ty" },
+          { "type": "skill", "id": "liquid" },
+          { "type": "skill", "id": "twig" },
+          { "type": "skill", "id": "craft-cms" },
+          { "type": "skill", "id": "github-enterprise" },
+          { "type": "skill", "id": "datadog" },
+          { "type": "skill", "id": "heap" },
+          { "type": "skill", "id": "featurehub" },
+          { "type": "skill", "id": "optimizely" },
+          { "type": "skill", "id": "rigor" },
+          { "type": "skill", "id": "atlassian-products" },
+          { "type": "skill", "id": "acoustic-tealeaf" },
+          { "type": "skill", "id": "aws" },
+          { "type": "skill", "id": "sql" },
+          { "type": "skill", "id": "nosql" },
+          { "type": "skill", "id": "git" },
+          { "type": "skill", "id": "yarn-npm" },
+          { "type": "skill", "id": "jetbrains-webstorm" },
+          { "type": "skill", "id": "docker" },
+          { "type": "skill", "id": "junie-ai" },
+          { "type": "skill", "id": "claude-code" },
+          { "type": "skill", "id": "bem" },
+          { "type": "skill", "id": "smacss" },
+          { "type": "skill", "id": "lobotomized-owl" },
+          { "type": "skill", "id": "atomic-design" },
+          { "type": "skill", "id": "atomic-commits" },
+          { "type": "skill", "id": "seven-in-one-css" },
+          { "type": "skill", "id": "responsive-design" },
+          { "type": "skill", "id": "accessible-semantic-design" },
+          { "type": "skill", "id": "ai-agentic-spec-driven-development" },
+          { "type": "skill", "id": "technical-documentation-diagramming" },
+          { "type": "skill", "id": "whitepapers" },
+          { "type": "skill", "id": "pr-faqs" },
+          { "type": "skill", "id": "brd" },
+          { "type": "skill", "id": "leadership" },
+          { "type": "skill", "id": "mentorship" },
+          { "type": "skill", "id": "community-building" },
+          { "type": "skill", "id": "adobe-creative-cloud" },
+          { "type": "skill", "id": "figma" },
+          { "type": "skill", "id": "mermaid-js" }
+        ]
+      },
+      "experiences": {
+        "data": [
+          { "type": "experience", "id": "finquery" },
+          { "type": "experience", "id": "amazon" },
+          { "type": "experience", "id": "cnn" },
+          { "type": "experience", "id": "delta" },
+          { "type": "experience", "id": "smartvent" },
+          { "type": "experience", "id": "stuzo" }
+        ]
+      },
+      "education": {
+        "data": [
+          { "type": "education", "id": "art-institute-philadelphia" }
+        ]
+      },
+      "awards": {
+        "meta": {
+          "description": {
+            "text": "The Webby Awards is an annual international award program that recognizes excellence on the Internet and is hailed by The New York Times as “The Internet's Highest Honor”.",
+            "links": [
+              {
+                "text": "The Webby Awards",
+                "href": "https://www.webbyawards.com/about/",
+                "title": "About The Webby Awards",
+                "target": "_blank"
+              }
+            ]
+          }
+        },
+        "data": [
+          { "type": "award", "id": "webby-news-2017" },
+          { "type": "award", "id": "webby-news-2016" },
+          { "type": "award", "id": "webby-news-2015" },
+          { "type": "award", "id": "webby-news-2014" },
+          { "type": "award", "id": "webby-community-2013" }
+        ]
+      },
+      "certifications": {
+        "meta": {
+          "description": {
+            "text": "The A-CSD from Scrum Alliance, Inc. certifies an advanced understanding of the Scrum framework and Agile principles, and is evidence of engineering skills and enhanced team collaboration in an agile environment.",
+            "links": [
+              {
+                "text": "A-CSD from Scrum Alliance, Inc.",
+                "href": "https://www.scrumalliance.org/get-certified/developer-track/advanced-certified-scrum-developer",
+                "title": "Advanced-Certified Scrum Developer® Landing Page",
+                "target": "_blank"
+              }
+            ]
+          }
+        },
+        "data": [
+          { "type": "certification", "id": "a-csd" },
+          { "type": "certification", "id": "csd" }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "skill-group",
+      "id": "preferred-languages",
+      "attributes": { "name": "Preferred languages" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "ecmascript-javascript" },
+            { "type": "skill", "id": "html" },
+            { "type": "skill", "id": "css" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "javascript-libraries",
+      "attributes": { "name": "JavaScript" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "lit-web-components" },
+            { "type": "skill", "id": "typescript" },
+            { "type": "skill", "id": "storybook" },
+            { "type": "skill", "id": "lerna" },
+            { "type": "skill", "id": "react" },
+            { "type": "skill", "id": "deno" },
+            { "type": "skill", "id": "nextjs" },
+            { "type": "skill", "id": "rollup" },
+            { "type": "skill", "id": "webpack" },
+            { "type": "skill", "id": "vite" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "javascript-test-frameworks",
+      "attributes": { "name": "JavaScript Test Frameworks" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "web-test-runner" },
+            { "type": "skill", "id": "mocha" },
+            { "type": "skill", "id": "jest" },
+            { "type": "skill", "id": "vitest" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "css",
+      "attributes": { "name": "CSS" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "sass-scss" },
+            { "type": "skill", "id": "tailwind" },
+            { "type": "skill", "id": "css-modules" },
+            { "type": "skill", "id": "jss" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "templating-languages-cms",
+      "attributes": { "name": "Templating Languages & C.M.S." },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "11ty" },
+            { "type": "skill", "id": "liquid" },
+            { "type": "skill", "id": "twig" },
+            { "type": "skill", "id": "craft-cms" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "saas",
+      "attributes": { "name": "SaaS" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "github-enterprise" },
+            { "type": "skill", "id": "datadog" },
+            { "type": "skill", "id": "heap" },
+            { "type": "skill", "id": "featurehub" },
+            { "type": "skill", "id": "optimizely" },
+            { "type": "skill", "id": "rigor" },
+            { "type": "skill", "id": "atlassian-products" },
+            { "type": "skill", "id": "acoustic-tealeaf" },
+            { "type": "skill", "id": "aws" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "databases",
+      "attributes": { "name": "Databases" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "sql" },
+            { "type": "skill", "id": "nosql" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "software-development-tools",
+      "attributes": { "name": "Software development tools" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "git" },
+            { "type": "skill", "id": "yarn-npm" },
+            { "type": "skill", "id": "jetbrains-webstorm" },
+            { "type": "skill", "id": "docker" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "agentic-development-tools",
+      "attributes": { "name": "Agentic development tools" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "junie-ai" },
+            { "type": "skill", "id": "claude-code" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "methodologies",
+      "attributes": { "name": "Methodologies" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "bem" },
+            { "type": "skill", "id": "smacss" },
+            { "type": "skill", "id": "lobotomized-owl" },
+            { "type": "skill", "id": "atomic-design" },
+            { "type": "skill", "id": "atomic-commits" },
+            { "type": "skill", "id": "seven-in-one-css" },
+            { "type": "skill", "id": "responsive-design" },
+            { "type": "skill", "id": "accessible-semantic-design" },
+            { "type": "skill", "id": "ai-agentic-spec-driven-development" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "documentation",
+      "attributes": { "name": "Documentation" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "technical-documentation-diagramming" },
+            { "type": "skill", "id": "whitepapers" },
+            { "type": "skill", "id": "pr-faqs" },
+            { "type": "skill", "id": "brd" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "ui-ux",
+      "attributes": { "name": "U.I./U.X." },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "adobe-creative-cloud" },
+            { "type": "skill", "id": "figma" },
+            { "type": "skill", "id": "mermaid-js" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill-group",
+      "id": "misc",
+      "attributes": { "name": "Misc" },
+      "relationships": {
+        "skills": {
+          "data": [
+            { "type": "skill", "id": "leadership" },
+            { "type": "skill", "id": "mentorship" },
+            { "type": "skill", "id": "community-building" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "ecmascript-javascript",
+      "attributes": {
+        "name": "EcmaScript/JavaScript",
+        "category": "Preferred languages",
+        "url": {
+          "href": "https://javascript.plainenglish.io/the-relationship-between-javascript-ecmascript-6d17706a576",
+          "title": "The Relationship Between JavaScript & ECMAScript",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "html",
+      "attributes": {
+        "name": "HTML",
+        "category": "Preferred languages",
+        "url": {
+          "href": "https://html.spec.whatwg.org",
+          "title": "HTML Standard Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "css",
+      "attributes": {
+        "name": "CSS",
+        "category": "Preferred languages",
+        "url": {
+          "href": "https://www.w3.org/Style/CSS/current-work",
+          "title": "CSS Current Work and How to Participate",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "lit-web-components",
+      "attributes": {
+        "name": "Lit Web Components",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://lit.dev",
+          "title": "Lit Web Components Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "typescript",
+      "attributes": {
+        "name": "TypeScript",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://www.typescriptlang.org/play",
+          "title": "TypeScript@latest Playground",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "storybook",
+      "attributes": {
+        "name": "Storybook.js",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://storybook.js.org/docs/8",
+          "title": "Storybook@8 Developer Docs",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "lerna",
+      "attributes": {
+        "name": "Lerna",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://lerna.js.org/",
+          "title": "Lerna Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "react",
+      "attributes": {
+        "name": "React.js",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://react.dev/blog",
+          "title": "React Blog",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "deno",
+      "attributes": {
+        "name": "Deno",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://deno.com",
+          "title": "Deno",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "nextjs",
+      "attributes": {
+        "name": "Next.js",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://nextjs.org/blog",
+          "title": "Next Blog",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "rollup",
+      "attributes": {
+        "name": "Rollup",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://rollupjs.org",
+          "title": "Rollup Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "webpack",
+      "attributes": {
+        "name": "Webpack",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://webpack.js.org/concepts/",
+          "title": "WebPack Developer Docs",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "vite",
+      "attributes": {
+        "name": "Vite",
+        "category": "JavaScript",
+        "url": {
+          "href": "https://vite.dev",
+          "title": "Vite Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "web-test-runner",
+      "attributes": {
+        "name": "Web Test Runner",
+        "category": "JavaScript Test Frameworks",
+        "url": {
+          "href": "https://modern-web.dev/docs/test-runner/overview/",
+          "title": "Web Test Runner Page",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "mocha",
+      "attributes": {
+        "name": "MochaJS",
+        "category": "JavaScript Test Frameworks",
+        "url": {
+          "href": "https://github.com/mochajs/mocha/wiki",
+          "title": "Mocha GitHub Wiki",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "jest",
+      "attributes": {
+        "name": "Jest.js",
+        "category": "JavaScript Test Frameworks",
+        "url": {
+          "href": "https://jestjs.io",
+          "title": "Jest Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "vitest",
+      "attributes": {
+        "name": "Vitest",
+        "category": "JavaScript Test Frameworks",
+        "url": {
+          "href": "https://vitest.dev",
+          "title": "Vitest Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "sass-scss",
+      "attributes": {
+        "name": "Sass/SCSS",
+        "category": "CSS",
+        "url": {
+          "href": "https://sass-lang.com/playground/",
+          "title": "Sass Playground",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "tailwind",
+      "attributes": {
+        "name": "Tailwind",
+        "category": "CSS",
+        "url": {
+          "href": "https://tailwindcss.com",
+          "title": "Tailwind Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "css-modules",
+      "attributes": {
+        "name": "CSS Modules",
+        "category": "CSS",
+        "url": {
+          "href": "https://github.com/css-modules/css-modules",
+          "title": "CSS Modules Repo",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "jss",
+      "attributes": {
+        "name": "JSS (CSS-in-JS)",
+        "category": "CSS",
+        "url": {
+          "href": "https://cssinjs.org/?v=v10.10.1",
+          "title": "JSS Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "11ty",
+      "attributes": {
+        "name": "11ty",
+        "category": "Templating Languages & C.M.S.",
+        "url": {
+          "href": "https://www.11ty.dev",
+          "title": "11ty Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "liquid",
+      "attributes": {
+        "name": "Liquid",
+        "category": "Templating Languages & C.M.S.",
+        "url": {
+          "href": "https://liquidjs.com",
+          "title": "Liquid.js Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "twig",
+      "attributes": {
+        "name": "Twig",
+        "category": "Templating Languages & C.M.S.",
+        "url": {
+          "href": "https://twig.symfony.com/",
+          "title": "Twig Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "craft-cms",
+      "attributes": {
+        "name": "Craft CMS",
+        "category": "Templating Languages & C.M.S.",
+        "url": {
+          "href": "https://craftcms.com/docs/3.x/",
+          "title": "Craft@3 Developer Docs",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "github-enterprise",
+      "attributes": {
+        "name": "GitHub Enterprise",
+        "category": "SaaS",
+        "url": {
+          "href": "https://github.com/enterprise",
+          "title": "GitHub Enterprise Page",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "datadog",
+      "attributes": {
+        "name": "DataDog",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.datadoghq.com/",
+          "title": "DataDog Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "heap",
+      "attributes": {
+        "name": "Heap",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.heap.io/",
+          "title": "Heap Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "featurehub",
+      "attributes": {
+        "name": "FeatureHub",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.featurehub.io/",
+          "title": "FeatureHub Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "optimizely",
+      "attributes": {
+        "name": "Optimizely",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.optimizely.com/products/experiment/",
+          "title": "Optimizely Experiments Page",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "rigor",
+      "attributes": {
+        "name": "Rigor",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.splunk.com/en_us/newsroom/press-releases/2020/splunk-to-acquire-plumbr-and-rigor-expanding-the-worlds-most-comprehensive-observability-portfolio.html",
+          "title": "Splunk to Acquire Plumbr and Rigor, Expanding the World’s Most Comprehensive Observability Portfolio",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "atlassian-products",
+      "attributes": {
+        "name": "Atlassian Products",
+        "category": "SaaS",
+        "url": {
+          "href": "https://www.atlassian.com/",
+          "title": "Atlassian Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "acoustic-tealeaf",
+      "attributes": {
+        "name": "Acoustic/CoreMetrics",
+        "category": "SaaS",
+        "url": {
+          "href": "https://developer.goacoustic.com/acoustic-exp-analytics/docs/tealeaf-ui-capture-overview-1",
+          "title": "Acoustic Tealeaf Web SDK Overview",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "aws",
+      "attributes": {
+        "name": "Amazon Web Services (AWS)",
+        "category": "SaaS",
+        "url": {
+          "href": "https://aws.amazon.com/free/",
+          "title": "AWS Homepage",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "sql",
+      "attributes": {
+        "name": "SQL (MySQL)",
+        "category": "Databases",
+        "url": {
+          "href": "https://aws.amazon.com/what-is/sql/",
+          "title": "What is SQL?",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "nosql",
+      "attributes": {
+        "name": "NoSQL (MongoDB, DynamoDB)",
+        "category": "Databases",
+        "url": {
+          "href": "https://aws.amazon.com/nosql/",
+          "title": "What is NoSQL?",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "git",
+      "attributes": {
+        "name": "Git",
+        "category": "Software development tools",
+        "url": {
+          "href": "https://www.youtube.com/watch?v=aolI_Rz0ZqY",
+          "title": "So You Think You Know Git - FOSDEM 2024",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "yarn-npm",
+      "attributes": {
+        "name": "Yarn/NPM",
+        "category": "Software development tools",
+        "url": {
+          "href": "https://yarnpkg.com/blog/release/4.0",
+          "title": "Release: Yarn 4.0 🪄⚗️",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "jetbrains-webstorm",
+      "attributes": {
+        "name": "JetBrains Webstorm",
+        "category": "Software development tools",
+        "url": {
+          "href": "https://www.jetbrains.com/webstorm/",
+          "title": "Webstorm",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "docker",
+      "attributes": {
+        "name": "Docker",
+        "category": "Software development tools",
+        "url": {
+          "href": "https://www.docker.com/blog/",
+          "title": "Docker Blog",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "junie-ai",
+      "attributes": {
+        "name": "Junie A.I.",
+        "category": "Agentic development tools",
+        "url": {
+          "href": "https://www.jetbrains.com/junie/",
+          "title": "Junie Landing Page",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "claude-code",
+      "attributes": {
+        "name": "Claude Code",
+        "category": "Agentic development tools",
+        "url": {
+          "href": "https://code.claude.com/docs/en/overview",
+          "title": "Claude Code Docs",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "bem",
+      "attributes": {
+        "name": "BEM",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://getbem.com/",
+          "title": "BEM — is a methodology that helps you to create reusable components and code sharing in front‑end development",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "smacss",
+      "attributes": {
+        "name": "SMACSS",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://smacss.com/",
+          "title": "Scalable and Modular Architecture for CSS",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "lobotomized-owl",
+      "attributes": {
+        "name": "Lobotomized Owl",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://alistapart.com/article/axiomatic-css-and-lobotomized-owls/",
+          "title": "Axiomatic CSS and Lobotomized Owls",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "atomic-design",
+      "attributes": {
+        "name": "Atomic Design",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://atomicdesign.bradfrost.com/chapter-1/",
+          "title": "Atomic Design by Brad Frost",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "atomic-commits",
+      "attributes": {
+        "name": "Atomic Commits",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://www.aleksandrhovhannisyan.com/blog/atomic-git-commits/",
+          "title": "Make Atomic Git Commits",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "seven-in-one-css",
+      "attributes": {
+        "name": "Seven-in-One CSS",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://gist.github.com/rveitch/84cea9650092119527bc",
+          "title": "Seven-in-One Pattern",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "responsive-design",
+      "attributes": {
+        "name": "responsive design",
+        "category": "Methodologies"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "accessible-semantic-design",
+      "attributes": {
+        "name": "accessible/semantic design",
+        "category": "Methodologies"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "ai-agentic-spec-driven-development",
+      "attributes": {
+        "name": "A.I. Agentic/Spec-Driven Development",
+        "category": "Methodologies",
+        "url": {
+          "href": "https://github.com/github/spec-kit",
+          "title": "Spec-kit GitHub Repo",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "technical-documentation-diagramming",
+      "attributes": {
+        "name": "Technical documentation and diagramming",
+        "category": "Documentation"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "whitepapers",
+      "attributes": {
+        "name": "Whitepapers",
+        "category": "Documentation"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "pr-faqs",
+      "attributes": {
+        "name": "One-pagers/PR FAQs",
+        "category": "Documentation"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "brd",
+      "attributes": {
+        "name": "Business Requirement Documents",
+        "category": "Documentation"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "leadership",
+      "attributes": {
+        "name": "Leadership",
+        "category": "Misc"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "mentorship",
+      "attributes": {
+        "name": "Mentorship",
+        "category": "Misc"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "community-building",
+      "attributes": {
+        "name": "Community building",
+        "category": "Misc"
+      }
+    },
+    {
+      "type": "skill",
+      "id": "adobe-creative-cloud",
+      "attributes": {
+        "name": "Adobe Creative Cloud",
+        "category": "U.I./U.X.",
+        "url": {
+          "href": "https://www.adobe.com/creativecloud/features.html",
+          "title": "Adobe Creative Cloud Features",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "figma",
+      "attributes": {
+        "name": "Figma",
+        "category": "U.I./U.X.",
+        "url": {
+          "href": "https://www.figma.com/best-practices/tips-for-a-better-developer-workflow/",
+          "title": "Figma Tips for a Better Developer Workflow",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "skill",
+      "id": "mermaid-js",
+      "attributes": {
+        "name": "Mermaid.js",
+        "category": "U.I./U.X.",
+        "url": {
+          "href": "https://mermaid.ai/landing",
+          "title": "The Future of Diagramming & Visual Collaboration",
+          "rel": "nofollow",
+          "target": "_blank"
+        }
+      }
+    },
+    {
+      "type": "experience",
+      "id": "finquery",
+      "attributes": {
+        "organization": "FinQuery (Formerly LeaseQuery)",
+        "title": "Principal S.W.E.",
+        "location": "Remote",
+        "startDate": "2022-08-01",
+        "endDate": null,
+        "description": {
+          "text": "After a successful career of developing B2C websites, the next step was to try my hand at B2B SaaS. The C.T.O. and T.P.M. at FinQuery (LeaseQuery at the time) reached out to me to see if I'd be interested in joining to help develop their lease-accounting software. It's not the most glamorous product to work on, but neither were flood vents when I started my career. Nevertheless, we've worked together before, and so I agreed to take on the challenge. I worked with a talented U.X. team to bring beauty to the product in a way that would make Steve Jobs proud. My main goal was to transform a hodgepodge of U.I.s into a unified platform, and my secondary goal was to bring structure to development teams by improving both the developer experience and the product's quality. So far, I've been able to mentor several engineers, lead several high-impact products and influence their direction, and add structure to the day-to-day activities of multiple teams. The efforts have paid off, as the company received a majority-growth investment from TA Associates and has a solid foundation to build upon.",
+          "links": [
+            {
+              "text": "flood vents",
+              "href": "#smartvent",
+              "title": "jump to Smart Product Innovations, Inc."
+            },
+            {
+              "text": "received a majority-growth investment from TA Associates",
+              "href": "https://finquery.com/press-releases/finquery-announces-majority-growth-investment-from-ta-associates/",
+              "title": "FinQuery Announces Majority Growth Investment from TA Associates",
+              "rel": "nofollow",
+              "target": "_blank"
+            }
+          ]
+        },
+        "highlights": [
+          "Worked directly with cofounders to set technical standards and drive platform modernization that reduced technical debt and improved system reliability",
+          "Transformed organizational mindset from a 'scrappy' approach to a robust, scalable, and quality-driven culture via lunch-and-learns, policy docs, and applying a 'shift left' approach to reviews and feedback, resulting in a significant reduction in pipeline incidents",
+          "Co-hosted Scrum workshops and trainings with C-level leadership to upskill over 40 engineers and product managers",
+          "Coached the Lead Product Owner and other stakeholders on effective ticket writing, enhancing sprint predictability and velocity",
+          "Revamped the technical interview process and onboarding to reduce friction and set candidates up for success",
+          "Advised product and engineering through a U.I.-Refresh project and two greenfield products, introducing them to several U.I. development patterns",
+          "Established standards and best practices around key C.I./C.D. concepts such as code organization and maintainability, Q.A./U.X.-Code Reviews, and conventional commits",
+          "Led A.I. think-groups to evaluate emerging industry trends and A.I. agents, including GitHub Copilot, Junie, Gemini, Claude, and Cursor, ensuring the organization stayed at the forefront of Agentic engineering without falling victim to hype",
+          "Improved performance and load times of critical flows to under two seconds, increasing customer retention rates by 18% and contributing to a successful majority-growth investment",
+          {
+            "text": "Architected, developed, and maintained a Web Component library to support multiple teams and tech stacks, including React, Angular, Ruby, and .NET",
+            "links": [
+              {
+                "text": ".NET",
+                "href": "https://dotnet.microsoft.com/en-us/",
+                "title": ".NET Homepage",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Wrote Claude Agents to encourage library usage by non-developers and expedite the transition from prototype to production",
+          "Hosted a static Storybook version of the library so engineers, designers, stakeholders, and Claude Agents could explore the library's components, documentation, and feature sets",
+          {
+            "text": "Initiated the development for generated VPAT® assessment docs for every component in the library using Axe DevTools for automation and YAML for criteria that required manual review, allowing us to procure and maintain government clients that require an Accessibility Conformance Report",
+            "links": [
+              {
+                "text": "VPAT® assessment",
+                "href": "https://www.itic.org/policy/accessibility/vpat",
+                "title": "VPAT landing page",
+                "rel": "nofollow",
+                "target": "_blank"
+              },
+              {
+                "text": "Axe DevTools",
+                "href": "https://www.deque.com/axe/devtools/",
+                "title": "Axe DevTools landing page",
+                "rel": "nofollow",
+                "target": "_blank"
+              },
+              {
+                "text": "YAML",
+                "href": "https://en.wikipedia.org/wiki/YAML",
+                "title": "Wikipedia: Yet Another Markup Language",
+                "target": "_blank"
+              },
+              {
+                "text": "Accessibility Conformance Report",
+                "href": "https://www.section508.gov/sell/acr/",
+                "title": "",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Worked with Product Owners and U.X. Designers to redefine and align requirements with Browser standards and APIs",
+          "Used the Component Library and A.I. agents to rebrand acquired products so Sales teams can quickly demo them to new and existing clients"
+        ]
+      }
+    },
+    {
+      "type": "experience",
+      "id": "amazon",
+      "attributes": {
+        "organization": "Amazon.com, Inc./Fabric.com, Inc.",
+        "title": "W.D.E. III",
+        "location": "Kennesaw, Georgia",
+        "startDate": "2017-07-01",
+        "endDate": "2022-08-31",
+        "description": {
+          "text": "In 2017, a former co-worker called me about an opportunity at Fabric.com, an e-commerce company/warehouse in Kennesaw, Georgia. They were looking to rewrite their website using React.js. I had just finished a sizeable React.js project a few months prior, so this was an excellent opportunity to continue expanding my experience. During my time, I rewrote the front-end of their checkout application, spun up a C.M.S. and developed a new homepage, led a team of junior developers to reimagine the site’s product detail page, and led a Scrum team of senior developers to rewrite legacy .NET applications with graceful deprecations. Most of the new applications used React.js and Next.js, and I used Stencil.js to build Web Components for any U.I. elements used across stacks. Additionally, I managed several Optimizely campaigns, led the company’s Customer Experience Committee, and spearheaded accessibility initiatives. Unfortunately, all good things must come to an end. During the last 12 months of my time there, I helped sunset Fabric.com and transition customers to Amazon.com proper.",
+          "links": [
+            {
+              "text": "new homepage",
+              "href": "https://web.archive.org/web/20210701114812/https://www.fabric.com/",
+              "title": "Internet Archive of Fabric.com",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "product detail page",
+              "href": "https://web.archive.org/web/20210921201721/https://www.fabric.com/buy/ef-391/kona-cotton-teal-blue",
+              "title": "Kona Cotton Teal Blue",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "Stencil.js",
+              "href": "https://stenciljs.com/docs/v2/introduction",
+              "title": "Stencil@2 Developer Docs",
+              "rel": "nofollow",
+              "target": "_blank"
+            }
+          ]
+        },
+        "highlights": [
+          "Coached and mentored cross-functional teams of up to 12 engineers, content strategists, and designers, resulting in test coverage 12% above department standards and sprint completion rates 7% higher than Amazon’s benchmarks",
+          "Fostered a collaborative, startup-style environment by co-locating teams, driving a culture of transparency and rapid problem-solving that enabled a defect-free, on-time product launch, and unified self-serve web experiences",
+          "Founded and chaired a Customer Experience Committee, uniting U.X., Tech, Marketing, Customer Service, and Product teams to break down silos, deliver a 15% improvement in customer satisfaction scores",
+          "Worked closely with support and customer success teams to establish a feedback loop, ensuring self-serve content and web experiences responded to real customer insights and opportunities",
+          "Partnered with analytics and brand teams to review dashboards and user journeys, using data to drive experimentation, conversion rate optimization, and top-of-funnel growth",
+          {
+            "text": "Rewrote the site’s homepage and custom C.M.S. U.I. and A.P.I. using React.js and Razzle.js",
+            "links": [
+              {
+                "text": "Razzle.js",
+                "href": "https://github.com/jaredpalmer/razzle/tree/v2.4.1",
+                "title": "Razzle@2 Source Code",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Architected and rewrote the front-end code for the product detail page using TypeScript, React.js, and Next.js, complete with 90% code coverage, automated integration tests, logging, and analytics/click-tracking",
+          "Rebranded and redeveloped transactional email templates using Foundation CSS and Twig for templating, AWS SQS to manage the notification queue, and Litmus.com for client testing",
+          "Led U.I./U.X. efforts to deprecate large portions of the site gracefully using feature toggles",
+          "Drove accessibility best practices during new application development and presented lunch-and-learn presentations on the importance of accessibility, ARIA attributes, and semantic markup",
+          {
+            "text": "Assisted Q.A. engineers in evaluating automated testing tools such as Axe and Axe Coconut",
+            "links": [
+              {
+                "text": "Axe",
+                "href": "https://www.deque.com/axe/devtools/",
+                "title": "Axe DevTools landing page",
+                "rel": "nofollow",
+                "target": "_blank"
+              },
+              {
+                "text": "Axe Coconut",
+                "href": "https://www.deque.com/blog/test-leading-edge-accessibility-axe-coconut-axe-core-3-0/",
+                "title": "Axe Coconut landing page",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Addressed accessibility pitfalls across the critical purchasing path, from the homepage to checkout confirmation"
+        ]
+      }
+    },
+    {
+      "type": "experience",
+      "id": "cnn",
+      "attributes": {
+        "organization": "Turner Services, Inc./CNN",
+        "title": "Sr. Web Dev",
+        "location": "Atlanta, Georgia",
+        "startDate": "2012-08-01",
+        "endDate": "2017-07-31",
+        "description": {
+          "text": "In 2011, I joined CNN to work on their Election Center's Race & Results pages. In 2016, we did it again. Starting in the primaries, a small team of five created a website powered by live results from AP feeds, presenting users with real-time updates as votes came in. We built the app in React.js and reached a peak audience of 13 million unique visitors (2 million concurrent). During my time, I contributed to other projects that led to five Webby Awards, including a whole-site redesign from 2012 to 2013, updates to the now-defunct iReport social platform, television special pages, several branded-section redesigns, and a few internal story-telling tools.",
+          "links": [
+            {
+              "text": "Race & Results",
+              "href": "https://web.archive.org/web/20130228203716/http://edition.cnn.com/election/2012/results/race/senate",
+              "title": "Archive of CNN's 2012 U.S. Senate Results Page",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "primaries",
+              "href": "https://www.cnn.com/election/2016/primaries",
+              "title": "2016 Primaries Election Center",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "five Webby Awards",
+              "href": "#webby-awards",
+              "title": "Jump to Webby Awards"
+            },
+            {
+              "text": "iReport",
+              "href": "https://web.archive.org/web/20140203003826/http://ireport.cnn.com/badge-index.jspa",
+              "title": "Archived iReport Badge Index",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "television special pages",
+              "href": "https://web.archive.org/web/20130504011343/http://www.cnn.com/video/shows/anthony-bourdain-parts-unknown/index.html",
+              "title": "Archive of Anthony Bourdain Parts Unknown",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "branded-section redesigns",
+              "href": "https://web.archive.org/web/20171107000012/http://www.cnn.com/entertainment/",
+              "title": "Archived Version of CNN Entertainment Section Front",
+              "rel": "nofollow",
+              "target": "_blank"
+            }
+          ]
+        },
+        "highlights": [
+          {
+            "text": "Helped rewrite the entire CNN Website, developed a Facebook chatbot prototype with IBM Watson",
+            "links": [
+              {
+                "text": "IBM Watson",
+                "href": "https://www.ibm.com/watson",
+                "title": "IBM Watson",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Led “tiger teams” to build internal problem-solving tools used in breaking news stories",
+          "Collaborated with editorial, design, and analytics teams to deliver unified content experiences and ensure web properties met the needs of both users and advertisers",
+          {
+            "text": "Conducted focus groups and Optimizely A/B testing campaigns",
+            "links": [
+              {
+                "text": "Optimizely",
+                "href": "https://www.optimizely.com/developers/experimentation/",
+                "title": "Optimizely Experimentation Landing Page",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Built the 2016 Election Center website, which supported millions of concurrent visitors and zero defects"
+        ]
+      }
+    },
+    {
+      "type": "experience",
+      "id": "delta",
+      "attributes": {
+        "organization": "Wipro Limited/Delta Air Lines, Inc.",
+        "title": "Web Dev",
+        "location": "Atlanta, Georgia",
+        "startDate": "2011-11-01",
+        "endDate": "2012-08-31",
+        "description": {
+          "text": "In 2011, I went all-in as a Web Developer. I opened my business, packed all my life’s belongings in a smart® Car, and relocated from Pennsylvania to Georgia. Delta offered an opportunity to help rebuild their website after they merged with Northwest Airlines. Razorfish was hired to desgin new experience and several contractors delivered it. We uprooted and rewrote everything: databases, server logic and hardware, front-end website, mobile website (m.* sites were still the norm back then), and their iOS app. I focused on the Delta SkyMiles® program dashboards where users could buy, sell, gift, or donate miles.",
+          "links": [
+            {
+              "text": "new experience",
+              "href": "https://vimeopro.com/truestories/true-stories-case-studies/video/48962520",
+              "title": "Razorfish/Delta Case Study",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "Delta SkyMiles® program dashboards",
+              "href": "https://web.archive.org/web/20250701211830/https://www.delta.com/buygftxfer/displayDonateMiles.action",
+              "title": "Archive page for 'Donate Delta SkyMiles'",
+              "rel": "nofollow",
+              "target": "_blank"
+            }
+          ]
+        },
+        "highlights": [
+          "Directed international teams of up to 10 developers to deliver multi-lingual e-commerce and loyalty web applications, supporting millions of Delta SkyMiles® customers",
+          {
+            "text": "Collaborated with Razorfish and internal stakeholders to launch Delta Vacations, integrating air and hotel booking into a seamless digital experience and driving new revenue streams",
+            "links": [
+              {
+                "text": "new experience",
+                "href": "https://vimeopro.com/truestories/true-stories-case-studies/video/48962520",
+                "title": "Razorfish/Delta Case Study",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          },
+          "Delivered a loyalty dashboard and widget platform that remained in production for 14 years, demonstrating long-term technical vision and business value"
+        ]
+      }
+    },
+    {
+      "type": "experience",
+      "id": "smartvent",
+      "attributes": {
+        "organization": "Smart Product Innovations, Inc.",
+        "title": "Designer",
+        "location": "Pitman, New Jersey",
+        "startDate": "2010-02-01",
+        "endDate": "2011-11-30",
+        "description": {
+          "text": "My first job out of college was for an industrial manufacturing company. Smart Vent Products, Inc. (under the umbrella of Smart Product Innovations, Inc.) develops patented wet-floodproofing vents that help protect homes and businesses during floods by alleviating pressure against the building's foundation. They also patented and manufactured the CLEANCut Touchless Paper Towel Dispenser (now discontinued).",
+          "links": []
+        },
+        "highlights": [
+          "Learned how to communicate and work with stakeholders and external vendors, and how to take ownership of projects",
+          {
+            "text": "Built my first C.M.S.-driven site, a web interactive, and a shopping cart",
+            "links": [
+              {
+                "text": "C.M.S.-driven site",
+                "href": "https://web.archive.org/web/20121001075120/http://cleancutdispenser.com/",
+                "title": "Archived version of CLEANCut's homepage",
+                "rel": "nofollow",
+                "target": "_blank"
+              },
+              {
+                "text": "web interactive",
+                "href": "https://web.archive.org/web/20121012024929/http://cleancutdispenser.com/howitworks/",
+                "title": "Archived version of CLEANCut's 'How it Works' page",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "experience",
+      "id": "stuzo",
+      "attributes": {
+        "organization": "Stuzo, LLC",
+        "title": "Intern",
+        "location": "Philadelphia, Pennsylvania",
+        "startDate": "2009-07-01",
+        "endDate": "2009-09-30",
+        "description": {
+          "text": "Stuzo is where my professional web experience started. At the time, Facebook Pages allowed brands to create custom games and sweepstakes on the platform, and Stuzo was one of the top five partners Facebook recommended. Not much glory in this job; I spent a lot of time splicing graphics designed by somebody else to hand them over to developers in Scandinavia. I include this story because this is when I read the book Don’t Make Me Think by Steve Krug. And thus began my quest to build great websites.",
+          "links": [
+            {
+              "text": "Stuzo",
+              "href": "https://web.archive.org/web/20110203123510/http://www.stuzo.com/",
+              "title": "Archived Version of Stuzo.com",
+              "rel": "nofollow",
+              "target": "_blank"
+            },
+            {
+              "text": "Don’t Make Me Think",
+              "href": "https://sensible.com/dont-make-me-think/",
+              "title": "Don't Make Me Think, Revisited",
+              "rel": "nofollow",
+              "target": "_blank"
+            }
+          ]
+        },
+        "highlights": [
+          {
+            "text": "I graduated, yay!",
+            "links": [
+              {
+                "text": "Don’t Make Me Think",
+                "href": "https://sensible.com/dont-make-me-think/",
+                "title": "Don't Make Me Think, Revisited",
+                "rel": "nofollow",
+                "target": "_blank"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "education",
+      "id": "art-institute-philadelphia",
+      "attributes": {
+        "organization": "Art Institute of Philadelphia",
+        "location": "Philadelphia, PA",
+        "title": "B.S. Graphic Design",
+        "year": "2009"
+      }
+    },
+    {
+      "type": "award",
+      "id": "webby-news-2017",
+      "attributes": {
+        "name": "Webby Award Honoree",
+        "category": "Web Sites and Mobile Sites: News",
+        "organization": "The Webby Awards",
+        "year": "2017",
+        "url": "https://winners.webbyawards.com/2017/websites-and-mobile-sites/general-desktop-mobile-sites/news/14227/cnn",
+        "image": {
+          "url": "https://assets.christianhain.com/images/webby-honoree-2017.webp",
+          "alt": "2017 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "award",
+      "id": "webby-news-2016",
+      "attributes": {
+        "name": "Webby Award Honoree",
+        "category": "Web Sites and Mobile Sites: News",
+        "organization": "The Webby Awards",
+        "year": "2016",
+        "url": "https://winners.webbyawards.com/2016/websites-and-mobile-sites/general-desktop-mobile-sites/news/160466/cnncom",
+        "image": {
+          "url": "https://assets.christianhain.com/images/webby-honoree-2016.webp",
+          "alt": "2016 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "award",
+      "id": "webby-news-2015",
+      "attributes": {
+        "name": "Webby Award Honoree",
+        "category": "Web Sites and Mobile Sites: News",
+        "organization": "The Webby Awards",
+        "year": "2015",
+        "url": "https://winners.webbyawards.com/2015/websites-and-mobile-sites/general-desktop-mobile-sites/news/158589/cnncom",
+        "image": {
+          "url": "https://assets.christianhain.com/images/webby-honoree-2015.webp",
+          "alt": "2015 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "award",
+      "id": "webby-news-2014",
+      "attributes": {
+        "name": "Webby Award Honoree",
+        "category": "Web Sites and Mobile Sites: News",
+        "organization": "The Webby Awards",
+        "year": "2014",
+        "url": "https://winners.webbyawards.com/2014/websites-and-mobile-sites/general-desktop-mobile-sites/news/146046/cnncom",
+        "image": {
+          "url": "https://assets.christianhain.com/images/webby-honoree-2014.webp",
+          "alt": "2014 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "award",
+      "id": "webby-community-2013",
+      "attributes": {
+        "name": "Webby Award Honoree",
+        "category": "Web Sites and Mobile Sites: Community",
+        "organization": "The Webby Awards",
+        "year": "2013",
+        "url": "https://winners.webbyawards.com/2013/websites-and-mobile-sites/general-desktop-mobile-sites/community/148372/cnn-ireport",
+        "image": {
+          "url": "https://assets.christianhain.com/images/webby-honoree-2013.webp",
+          "alt": "2013 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "certification",
+      "id": "a-csd",
+      "attributes": {
+        "name": "Advanced-Certified Scrum Developer (A-CSD)",
+        "organization": "Scrum Alliance, Inc.",
+        "year": "2023-2027",
+        "url": "https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2148100-advcsd",
+        "image": {
+          "url": "https://www.scrumalliance.org/badges/sa-adv_csd-600.png",
+          "alt": "A-CSD Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "certification",
+      "id": "csd",
+      "attributes": {
+        "name": "Certified Scrum Developer (CSD)",
+        "organization": "Scrum Alliance, Inc.",
+        "year": "2023-2027",
+        "url": "https://badgecert.com/bc/html/groupbadges.html?k=U1U5Z1BhdlF0Nys4K0VVa2NUOVNMems0cTkybW0yb2Q",
+        "image": {
+          "url": "https://badgecert.com/bc/html/img/badges/generated/badge-7230.png",
+          "alt": "CSD Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    }
+  ]
+}
