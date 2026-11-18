@@ -10,7 +10,10 @@
     >
       {% for item in now.data %}
         <div class="now-gallery__item">
-          <xian-polaroid class="now-gallery__polaroid">
+          <xian-polaroid
+            class="now-gallery__polaroid"
+            timestamp="{{ item.id | escape }}"
+          >
             <figure>
               <picture
                 class="now-gallery__picture"

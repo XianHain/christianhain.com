@@ -38,7 +38,7 @@
               class="intro__hero-image"
               title="View my latest photo on the /now page"
             >
-              <xian-polaroid>
+              <xian-polaroid timestamp="{{ latestNowImage.id | escape }}">
                 <figure>
                   <picture>
                     <source srcset="{{ latestNowImage.attributes.avif }}" type="image/avif">
