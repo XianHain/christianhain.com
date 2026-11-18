@@ -14,7 +14,7 @@
             src="{{ item.attributes.jpg }}"
             alt="{{ item.attributes.alt | escape }}"
             class="now-gallery__image"
-            loading="lazy"
+            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
           >
         </picture>
       </div>

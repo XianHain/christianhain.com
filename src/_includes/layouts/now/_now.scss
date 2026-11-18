@@ -94,6 +94,10 @@
     scroll-snap-align: none;
     width: 100vw;
   }
+
+  @media (min-width: 769px) {
+    min-width: 1px;
+  }
 }
 
 .now-gallery__picture {
