@@ -8,6 +8,8 @@ headDescription: "I'm an Internet power-user, creator, and Certified Scrum Devel
 footerTypes: ["acsd", "webby", "social-proof"]
 eleventyExcludeFromCollections: true
 
+lastmod: 2026-11-18T10:11:29Z
+
 canonical: "https://www.christianhain.com"
 pagination:
   data: collections.blog

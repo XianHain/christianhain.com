@@ -1,84 +1,103 @@
 {% layout "../base.liquid" %}
 
 {% block content %}
+  {% assign latestNowImage = now.data | first %}
   <main>
-    <section class="intro">
-      <div class="intro__text content">
-        <h1>Oh… you know… A.I., or whatever!</h1>
-        <p>
-          L.L.M.s are here, and things are moving quickly! Keep up with me and
-          check out my curated "WebDev & stuff" YouTube Playlist.
-        </p>
-        <a
-          rel="nofollow"
-          href="https://www.youtube.com/playlist?list=PLSEh4ee3tzIAaZVFRGoLlM1fNCmOBAxnW"
-          class="youtube-cta cta cta--primary"
-          target="_blank"
-          title="@XianHain on YouTube"
-        >
-          <span class="youtube-cta__icon">
-            {% include "../../icons/youtube-solid.svg" %}
-          </span>
-          <span class="youtube-cta__text">
-            Go to playlist!
-          </span>
-        </a>
-      </div>
+    <div class="intro-and-blog">
       <div class="intro__video-wrapper">
-        <video
-          loop="true"
-          class="intro__video"
-          muted="true"
-          autoplay="true"
-          playsinline="true"
-          fetchpriority="high"
-        >
-          <source src="https://assets.christianhain.com/videos/intro-background-video-2025-01-14.mp4">
-        </video>
+        <picture class="intro__background-image">
+          <source srcset="{{ latestNowImage.attributes.avif }}" type="image/avif">
+          <img
+            src="{{ latestNowImage.attributes.jpg }}"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+          >
+        </picture>
       </div>
-    </section>
-    <section class="blog">
-      <div class="blog__content">
-        <div class="blog__entries">
-          {% for item in pagination.items %}
-
-            {% capture portalWindowContentInScreen %}
-              <div class="blog-entry__content">
-                <h1 class="blog-entry__title">{{ item.data.title }}</h1>
-                <div class="blog-entry__body-copy">
-
-                  {% assign itemPublishDate = item.data.publishDate | default: item.data.date %}
-                  {% include "../../components/blog-date-and-read-time/blog-date-and-read-time.liquid",
-                    contentBlogPublishDate: itemPublishDate,
-                    contentBlogReadTimeInMinutes: item.data.readTime
-                  %}
-
-                  <div class="blog-entry__brief">
-                    {{ item.data.brief | formatted }}
-                  </div>
-                  <ul class="blog-entry__link-list">
-                    <li>
-                      <a class="blog-entry__link" href="{{ item.page.url }}" title="{{ item.data.title }}">
-                        Read Post
-                      </a>
-                    </li>
-                    <li>
-                      <a class="blog-entry__link" href="/blog/" title="Blog">
-                        View All Posts
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            {% endcapture %}
-            <article class="blog-entry">
-              {% include "../../components/portal-window/portal-window.liquid", contentInScreen: portalWindowContentInScreen %}
-            </article>
-
-          {% endfor %}
+      <section class="intro">
+        <div class="intro__content content">
+          <div class="intro__text">
+            <h1>Worth 1,000 words</h1>
+            <p>
+              Introducing my photo-journal! A pic a day, and a peak into my life.
+            </p>
+            <a
+              href="/now"
+              class="cta cta--primary"
+              title="/now"
+            >
+              <span class="youtube-cta__text">
+                Check it out!
+              </span>
+            </a>
+          </div>
+          {% if latestNowImage %}
+            <a
+              href="/now"
+              class="intro__hero-image"
+              title="View my latest photo on the /now page"
+            >
+              <xian-polaroid>
+                <figure>
+                  <picture>
+                    <source srcset="{{ latestNowImage.attributes.avif }}" type="image/avif">
+                    <img
+                      src="{{ latestNowImage.attributes.jpg }}"
+                      alt="{{ latestNowImage.attributes.alt | escape }}"
+                      loading="eager"
+                      fetchpriority="high"
+                    >
+                  </picture>
+                </figure>
+              </xian-polaroid>
+            </a>
+          {% endif %}
         </div>
-      </div>
-    </section>
+      </section>
+      <section class="blog">
+        <div class="blog__content">
+          <div class="blog__entries">
+            {% for item in pagination.items %}
+
+              {% capture portalWindowContentInScreen %}
+                <div class="blog-entry__content">
+                  <h1 class="blog-entry__title">{{ item.data.title }}</h1>
+                  <div class="blog-entry__body-copy">
+
+                    {% assign itemPublishDate = item.data.publishDate | default: item.data.date %}
+                    {% include "../../components/blog-date-and-read-time/blog-date-and-read-time.liquid",
+                      contentBlogPublishDate: itemPublishDate,
+                      contentBlogReadTimeInMinutes: item.data.readTime
+                    %}
+
+                    <div class="blog-entry__brief">
+                      {{ item.data.brief | formatted }}
+                    </div>
+                    <ul class="blog-entry__link-list">
+                      <li>
+                        <a class="blog-entry__link" href="{{ item.page.url }}" title="{{ item.data.title }}">
+                          Read Post
+                        </a>
+                      </li>
+                      <li>
+                        <a class="blog-entry__link" href="/blog/" title="Blog">
+                          View All Posts
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              {% endcapture %}
+              <article class="blog-entry">
+                {% include "../../components/portal-window/portal-window.liquid", contentInScreen: portalWindowContentInScreen %}
+              </article>
+
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </div>
     <section class="work-with-me work-with-me-grid">
       <div
         data-js="headshot"
