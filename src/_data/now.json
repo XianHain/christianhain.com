@@ -2,7 +2,17 @@
   "jsonapi": {
     "version": "1.1"
   },
+  "lastmod": "2026-11-18T10:11:29Z",
   "data": [
+    {
+      "type": "images",
+      "id": "2026-11-18T10-02-53Z",
+      "attributes": {
+        "alt": "Grand Theft Auto 6, \"early access\" (changed timezone to New Zealand)",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-18T10-02-53Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-18T10-02-53Z.avif"
+      }
+    },
     {
       "type": "images",
       "id": "2026-11-17T21-36-48Z",
