@@ -1,23 +1,54 @@
 {% layout "../base.liquid" %}
 
 {% block content %}
-  <main class="now-gallery">
-    {% for item in now.data %}
-      <div class="now-gallery__item">
-        <picture
-          class="now-gallery__picture"
-          data-now-image-id="{{ item.id }}"
-          data-now-image-alt="{{ item.attributes.alt | escape }}"
-        >
-          <source srcset="{{ item.attributes.avif }}" type="image/avif">
-          <img
-            src="{{ item.attributes.jpg }}"
-            alt="{{ item.attributes.alt | escape }}"
-            class="now-gallery__image"
-            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-          >
-        </picture>
-      </div>
-    {% endfor %}
+  <main class="now-page">
+    <div
+      id="now-gallery"
+      role="region"
+      class="now-gallery"
+      aria-label="Photo gallery"
+    >
+      {% for item in now.data %}
+        <div class="now-gallery__item">
+          <xian-polaroid class="now-gallery__polaroid">
+            <figure>
+              <picture
+                class="now-gallery__picture"
+                data-now-image-id="{{ item.id }}"
+                data-now-image-alt="{{ item.attributes.alt | escape }}"
+              >
+                <source srcset="{{ item.attributes.avif }}" type="image/avif">
+                <img
+                  src="{{ item.attributes.jpg }}"
+                  alt="{{ item.attributes.alt | escape }}"
+                  class="now-gallery__image"
+                  loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
+                >
+              </picture>
+            </figure>
+          </xian-polaroid>
+        </div>
+      {% endfor %}
+    </div>
+    <nav class="now-gallery__controls" aria-label="Photo navigation" hidden>
+      <button
+        type="button"
+        title="Previous photo"
+        data-now-previous
+        aria-controls="now-gallery"
+        aria-label="Previous photo"
+      >
+        {% include "../../icons/round-arrow-left.svg" %}
+      </button>
+      <button
+        type="button"
+        title="Next photo"
+        data-now-next
+        aria-controls="now-gallery"
+        aria-label="Next photo"
+      >
+        {% include "../../icons/round-arrow-right.svg" %}
+      </button>
+    </nav>
   </main>
 {% endblock %}

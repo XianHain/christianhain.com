@@ -11,7 +11,10 @@ function initializeNow({
   readyState = 'loading',
   firstItem = {},
   images = [],
+  gallery = null,
+  controls = null,
   intersectionObserver = true,
+  prefersReducedMotion = false,
 } = {}) {
   const listeners = new Map();
   const documentListeners = new Map();
@@ -22,13 +25,14 @@ function initializeNow({
   let currentTime = 0;
   const window = {
     history: { scrollRestoration: 'auto' },
+    innerHeight: 800,
     addEventListener(eventName, listener) {
       const eventListeners = listeners.get(eventName) || [];
       eventListeners.push(listener);
       listeners.set(eventName, eventListeners);
     },
-    matchMedia() {
-      return { matches: viewportWidth >= 769 };
+    matchMedia(query) {
+      return { matches: query.includes('prefers-reduced-motion') ? prefersReducedMotion : viewportWidth >= 769 };
     },
     scrollTo(...args) {
       scrollCalls.push(args);
@@ -57,8 +61,16 @@ function initializeNow({
       documentListeners.set(eventName, eventListeners);
     },
     querySelector(selector) {
-      assert.equal(selector, '.now-gallery__item');
-      return firstItem;
+      if (selector === '.now-gallery__item') {
+        return firstItem;
+      }
+      if (selector === '.now-gallery') {
+        return gallery;
+      }
+      if (selector === '.now-gallery__controls') {
+        return controls;
+      }
+      assert.fail(`Unexpected selector: ${selector}`);
     },
     querySelectorAll(selector) {
       assert.equal(selector, '[data-now-image-id]');
@@ -93,6 +105,8 @@ function initializeNow({
   return {
     document,
     documentListeners,
+    gallery,
+    controls,
     itemScrollCalls,
     listeners,
     observers,
@@ -114,6 +128,92 @@ function initializeNow({
     },
     showPage() {
       for (const listener of listeners.get('pageshow') || []) {
+        listener();
+      }
+    },
+  };
+}
+
+function createCarousel(itemCount = 3, orientation = 'horizontal') {
+  const galleryListeners = new Map();
+  const imageLoadStatesAtScroll = [];
+  const gallery = {
+    clientWidth: 1000,
+    scrollLeft: 0,
+    scrollTop: 0,
+    addEventListener(eventName, listener) {
+      const eventListeners = galleryListeners.get(eventName) || [];
+      eventListeners.push(listener);
+      galleryListeners.set(eventName, eventListeners);
+    },
+    getBoundingClientRect() {
+      return { left: 0, width: this.clientWidth };
+    },
+  };
+  const items = Array.from({ length: itemCount }, (_, index) => ({
+    offsetLeft: index * gallery.clientWidth,
+    offsetTop: index * 800,
+    image: { loading: 'lazy' },
+    scrollCalls: [],
+    querySelector(selector) {
+      assert.equal(selector, '.now-gallery__polaroid img');
+      return this.image;
+    },
+    getBoundingClientRect() {
+      return {
+        left: orientation === 'horizontal' ? this.offsetLeft - gallery.scrollLeft : 0,
+        top: orientation === 'vertical' ? this.offsetTop - gallery.scrollTop : 0,
+        width: gallery.clientWidth,
+        height: 800,
+      };
+    },
+    scrollIntoView(options) {
+      this.scrollCalls.push(options);
+      imageLoadStatesAtScroll.push(items.map(item => item.image.loading));
+      if (orientation === 'horizontal') {
+        gallery.scrollLeft = this.offsetLeft;
+      } else {
+        gallery.scrollTop = this.offsetTop;
+      }
+      for (const listener of galleryListeners.get('scroll') || []) {
+        listener();
+      }
+    },
+  }));
+  const buttons = new Map();
+  const controls = {
+    hidden: true,
+    querySelector(selector) {
+      return buttons.get(selector);
+    },
+  };
+  ['[data-now-previous]', '[data-now-next]'].forEach((selector) => {
+    const listeners = [];
+    buttons.set(selector, {
+      addEventListener(eventName, listener) {
+        assert.equal(eventName, 'click');
+        listeners.push(listener);
+      },
+      hidden: false,
+      click() {
+        listeners.forEach(listener => listener());
+      },
+      listeners,
+    });
+  });
+  gallery.querySelectorAll = (selector) => {
+    assert.equal(selector, '.now-gallery__item');
+    return items;
+  };
+
+  return {
+    buttons,
+    controls,
+    gallery,
+    imageLoadStatesAtScroll,
+    items,
+    fireScroll() {
+      for (const listener of galleryListeners.get('scroll') || []) {
         listener();
       }
     },
@@ -158,6 +258,198 @@ test('resets immediately when initialized after the page is complete', () => {
   assert.equal(itemScrollCalls.length, 1);
 });
 
+test('desktop controls navigate centered items and hide controls at the endpoints', () => {
+  const carousel = createCarousel();
+  const { controls } = initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+  const previous = carousel.buttons.get('[data-now-previous]');
+  const next = carousel.buttons.get('[data-now-next]');
+
+  assert.equal(controls.hidden, false);
+  assert.equal(previous.hidden, true);
+  assert.equal(next.hidden, false);
+  next.click();
+  assert.equal(carousel.items[1].scrollCalls.length, 1);
+  assert.equal(previous.hidden, false);
+  assert.equal(next.hidden, false);
+  assert.deepEqual(JSON.parse(JSON.stringify(carousel.items[1].scrollCalls[0])), {
+    block: 'nearest',
+    inline: 'center',
+    behavior: 'smooth',
+  });
+  next.click();
+  assert.equal(carousel.items[2].scrollCalls.length, 1);
+  assert.equal(previous.hidden, false);
+  assert.equal(next.hidden, true);
+  previous.click();
+  assert.equal(carousel.items[1].scrollCalls.length, 2);
+  assert.equal(next.hidden, false);
+});
+
+test('preloads the current and adjacent desktop slides, including after navigation', () => {
+  const carousel = createCarousel(6);
+  initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+
+  assert.deepEqual(carousel.items.map(item => item.image.loading), [
+    'eager', 'eager', 'lazy', 'lazy', 'lazy', 'lazy',
+  ]);
+
+  carousel.gallery.scrollLeft = 2000;
+  carousel.fireScroll();
+  assert.deepEqual(carousel.items.map(item => item.image.loading), [
+    'eager', 'eager', 'eager', 'eager', 'lazy', 'lazy',
+  ]);
+
+  carousel.buttons.get('[data-now-next]').click();
+  assert.deepEqual(carousel.imageLoadStatesAtScroll.at(-1), [
+    'eager', 'eager', 'eager', 'eager', 'eager', 'lazy',
+  ]);
+  assert.deepEqual(carousel.items.map(item => item.image.loading), [
+    'eager', 'eager', 'eager', 'eager', 'eager', 'lazy',
+  ]);
+});
+
+test('preloads around the nearest slide while the mobile page scrolls vertically', () => {
+  const carousel = createCarousel(5, 'vertical');
+  const { fireWindowEvent } = initializeNow({
+    firstItem: carousel.items[0],
+    viewportWidth: 390,
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+
+  carousel.gallery.scrollTop = 1600;
+  fireWindowEvent('scroll');
+  assert.deepEqual(carousel.items.map(item => item.image.loading), [
+    'eager', 'eager', 'eager', 'eager', 'lazy',
+  ]);
+
+  carousel.gallery.scrollTop = 2400;
+  fireWindowEvent('scroll');
+  assert.deepEqual(carousel.items.map(item => item.image.loading), [
+    'eager', 'eager', 'eager', 'eager', 'eager',
+  ]);
+});
+
+test('desktop controls follow the nearest item after manual scrolling and stop at bounds', () => {
+  const carousel = createCarousel();
+  const { controls } = initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+  const previous = carousel.buttons.get('[data-now-previous]');
+  const next = carousel.buttons.get('[data-now-next]');
+
+  assert.equal(previous.hidden, true);
+  assert.equal(next.hidden, false);
+  previous.click();
+  assert.equal(carousel.items[0].scrollCalls.length, 0);
+  carousel.gallery.scrollLeft = 2000;
+  carousel.fireScroll();
+  assert.equal(previous.hidden, false);
+  assert.equal(next.hidden, true);
+  previous.click();
+  assert.equal(carousel.items[1].scrollCalls.length, 1);
+  assert.equal(next.hidden, false);
+  next.click();
+  assert.equal(carousel.items[2].scrollCalls.length, 1);
+  assert.equal(next.hidden, true);
+  next.click();
+  assert.equal(carousel.items[2].scrollCalls.length, 1);
+  assert.equal(controls.hidden, false);
+});
+
+test('updates endpoint button visibility after a viewport resize', () => {
+  const carousel = createCarousel();
+  const { fireWindowEvent } = initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+  const previous = carousel.buttons.get('[data-now-previous]');
+  const next = carousel.buttons.get('[data-now-next]');
+
+  carousel.gallery.scrollLeft = 2000;
+  fireWindowEvent('resize');
+
+  assert.equal(previous.hidden, false);
+  assert.equal(next.hidden, true);
+});
+
+test('hides desktop controls when there are fewer than two items', () => {
+  const carousel = createCarousel(1);
+  const { controls } = initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+
+  assert.equal(controls.hidden, true);
+  assert.equal(carousel.buttons.get('[data-now-next]').listeners.length, 0);
+  assert.equal(carousel.items[0].image.loading, 'eager');
+});
+
+test('hides desktop controls and preloads safely for an empty gallery', () => {
+  const carousel = createCarousel(0);
+
+  assert.doesNotThrow(() => initializeNow({
+    firstItem: null,
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  }));
+  assert.equal(carousel.controls.hidden, true);
+  assert.equal(carousel.buttons.get('[data-now-previous]').listeners.length, 0);
+  assert.equal(carousel.buttons.get('[data-now-next]').listeners.length, 0);
+});
+
+test('preloads around the current slide when desktop controls are missing', () => {
+  const carousel = createCarousel(3);
+
+  assert.doesNotThrow(() => initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+  }));
+  assert.deepEqual(carousel.items.map(item => item.image.loading), ['eager', 'eager', 'lazy']);
+});
+
+test('hides desktop controls when one navigation button is missing', () => {
+  const carousel = createCarousel(3);
+  carousel.buttons.delete('[data-now-next]');
+  initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
+
+  assert.equal(carousel.controls.hidden, true);
+  assert.equal(carousel.buttons.get('[data-now-previous]').listeners.length, 0);
+  assert.deepEqual(carousel.items.map(item => item.image.loading), ['eager', 'eager', 'lazy']);
+});
+
+test('handles a missing gallery and uses instant navigation for reduced motion', () => {
+  const controls = { hidden: false };
+  assert.doesNotThrow(() => initializeNow({ controls }));
+  assert.equal(controls.hidden, false);
+
+  const carousel = createCarousel();
+  initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+    prefersReducedMotion: true,
+  });
+  carousel.buttons.get('[data-now-next]').click();
+  assert.equal(carousel.items[1].scrollCalls[0].behavior, 'instant');
+});
+
 test('does not alter scroll restoration or add listeners on other pages', () => {
   const { listeners, window } = initializeNow({ pageName: 'homepage', readyState: 'complete' });
 
@@ -166,10 +458,25 @@ test('does not alter scroll restoration or add listeners on other pages', () => 
 });
 
 test('repeated init does not add duplicate pageshow listeners', () => {
-  const { documentListeners, itemScrollCalls, listeners, observers, scrollCalls, window, showPage } = initializeNow();
+  const carousel = createCarousel();
+  const {
+    documentListeners,
+    itemScrollCalls,
+    listeners,
+    observers,
+    scrollCalls,
+    window,
+    showPage,
+  } = initializeNow({
+    firstItem: carousel.items[0],
+    gallery: carousel.gallery,
+    controls: carousel.controls,
+  });
 
   window.xian.now.init();
   assert.equal(listeners.get('pageshow').length, 1);
+  assert.equal(carousel.buttons.get('[data-now-previous]').listeners.length, 1);
+  assert.equal(carousel.buttons.get('[data-now-next]').listeners.length, 1);
   assert.equal(listeners.get('visibilitychange').length, 1);
   assert.equal(listeners.get('pagehide').length, 1);
   assert.equal(documentListeners.get('DOMContentLoaded').length, 1);
