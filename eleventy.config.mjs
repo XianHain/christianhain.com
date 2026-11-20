@@ -60,8 +60,8 @@ export default async function(eleventyConfig) {
     },
 
     compile: async function (inputContent, inputPath) {
-      let resultString = null;
       let parsed = path.parse(inputPath);
+      let resultString = null;
 
       // Don’t compile file names that start with an underscore
       if(!parsed.name.startsWith('_')) {
@@ -79,8 +79,10 @@ export default async function(eleventyConfig) {
         const targets = browserslistToTargets(
           browserslist('> 0.2% and not dead')
         );
+
         const outputDir = path.resolve(OUTPUT_DIR);
         const cssFilename = parsed.name + '.css';
+
         const cssPath = path.join(outputDir, cssFilename);
         const cssMapPath = cssPath + '.map';
 
@@ -90,10 +92,10 @@ export default async function(eleventyConfig) {
           code: unminifiedCss,
         } = await transform({
           code: Buffer.from(result.css),
-          filename: cssFilename,
           minify: false,
-          sourceMap: true,
           targets,
+          sourceMap: true,
+          filename: cssFilename,
         });
         await fs.mkdir(outputDir, { recursive: true });
         await fs.writeFile(cssPath, unminifiedCss);
@@ -108,10 +110,10 @@ export default async function(eleventyConfig) {
           const minCssMapPath = minCssPath + '.map';
           let {code, map} = await transform({
             code: Buffer.from(result.css),
-            filename: minCssFilename,
             minify: true,
-            sourceMap: true,
             targets,
+            filename: minCssFilename,
+            sourceMap: true,
           });
           if (map) {
             await fs.writeFile(minCssMapPath, map);
@@ -141,48 +143,48 @@ export default async function(eleventyConfig) {
 
     if (files.length > 0) {
       // Create a virtual entry that imports all scripts
-      const importLines = files.map(
-        (file) => `import ${JSON.stringify(path.join(scriptsDir, file))};`
+      const importLines = files.map((file) =>
+        `import ${JSON.stringify(path.join(scriptsDir, file))};`
       ).join('\n');
       const entryPlugin = {
         name: 'eleventy-scripts-entry',
-        resolveId: (id) => id === entry ? '\0' + entry : null,
         load: (id) => id === '\0' + entry ? importLines : null,
+        resolveId: (id) => id === entry ? '\0' + entry : null,
       };
       await fs.mkdir(outputDir, { recursive: true });
 
       // Unminified bundle
       await build({
+        plugins: [entryPlugin],
+        configFile: false,
         build: {
+          minify: false,
+          outDir: outputDir,
+          sourcemap: true,
+          emptyOutDir: false,
           lib: {
             entry,
             formats: ['es'],
             fileName: () => 'scripts.js',
           },
-          outDir: outputDir,
-          sourcemap: true,
-          minify: false,
-          emptyOutDir: false,
         },
-        configFile: false,
-        plugins: [entryPlugin],
       });
 
       // Minified bundle
       await build({
+        plugins: [entryPlugin],
+        configFile: false,
         build: {
+          minify: 'oxc',
+          outDir: outputDir,
+          sourcemap: true,
+          emptyOutDir: false,
           lib: {
             entry,
             formats: ['es'],
             fileName: () => 'scripts.min.js',
           },
-          outDir: outputDir,
-          sourcemap: true,
-          minify: 'oxc',
-          emptyOutDir: false,
         },
-        configFile: false,
-        plugins: [entryPlugin],
       });
     }
   });
