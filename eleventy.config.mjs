@@ -128,13 +128,11 @@ export default async function(eleventyConfig) {
     },
   });
 
-  // JavaScript bundling with esbuild (concatenate all .mjs in /src/_scripts/)
+  // JavaScript bundling (concatenate all .mjs in /src/_scripts/)
   eleventyConfig.on('eleventy.before', async () => {
     const outputDir = path.resolve(OUTPUT_DIR);
     const scriptsDir = path.resolve('src/_scripts');
-    const jsPath = path.join(outputDir, 'scripts.js');
-    const minJsPath = path.join(outputDir, 'scripts.min.js');
-    const tempEntry = path.join(scriptsDir, '.eleventy-scripts-entry.mjs');
+    const entry = path.join(scriptsDir, '.eleventy-scripts-entry.mjs');
 
     // Get all .mjs files in scriptsDir (sorted for deterministic order)
     let files = (await fs.readdir(scriptsDir))
@@ -142,18 +140,22 @@ export default async function(eleventyConfig) {
       .sort();
 
     if (files.length > 0) {
-      // Create a temp entry file that imports all scripts
+      // Create a virtual entry that imports all scripts
       const importLines = files.map(
-        (file) => `import './${file}';`
+        (file) => `import ${JSON.stringify(path.join(scriptsDir, file))};`
       ).join('\n');
-      await fs.writeFile(tempEntry, importLines);
+      const entryPlugin = {
+        name: 'eleventy-scripts-entry',
+        resolveId: (id) => id === entry ? '\0' + entry : null,
+        load: (id) => id === '\0' + entry ? importLines : null,
+      };
       await fs.mkdir(outputDir, { recursive: true });
 
       // Unminified bundle
       await build({
         build: {
           lib: {
-            entry: tempEntry,
+            entry,
             formats: ['es'],
             fileName: () => 'scripts.js',
           },
@@ -163,13 +165,14 @@ export default async function(eleventyConfig) {
           emptyOutDir: false,
         },
         configFile: false,
+        plugins: [entryPlugin],
       });
 
       // Minified bundle
       await build({
         build: {
           lib: {
-            entry: tempEntry,
+            entry,
             formats: ['es'],
             fileName: () => 'scripts.min.js',
           },
@@ -179,10 +182,8 @@ export default async function(eleventyConfig) {
           emptyOutDir: false,
         },
         configFile: false,
+        plugins: [entryPlugin],
       });
-
-      // Clean up temp entry file
-      await fs.unlink(tempEntry);
     }
   });
 
