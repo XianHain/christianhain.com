@@ -12,7 +12,7 @@ const generatedOnTimestamp = `Generated on: ${new Date().toISOString()}`;
 const htmlBannerPlugin = () => {
   return {
     name: 'html-banner',
-    async writeBundle() {
+    async generateBundle() {
       const bannerContent = `<!-- ${generatedOnTimestamp} -->\n`;
       const htmlFiles = await glob('./**/*.html', { cwd: OUTPUT_DIR });
       htmlFiles.forEach(file => {
@@ -36,7 +36,7 @@ const htmlBannerPlugin = () => {
 const jsCssBannerPlugin = () => {
   return {
     name: 'js-css-banner',
-    async writeBundle() {
+    async generateBundle() {
       const bannerContent = `/* ${generatedOnTimestamp} */\n`;
       const jsFiles = await glob('./**/*.js', { cwd: OUTPUT_DIR });
       const cssFiles = await glob('./**/*.css', { cwd: OUTPUT_DIR });
@@ -63,8 +63,7 @@ export default defineConfig({
     jsCssBannerPlugin(),
   ],
   build: {
-    outDir: '.delete',
-    emptyOutDir: false,
+    write: false,
     minify: 'oxc',
   },
 });

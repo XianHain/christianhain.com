@@ -4,8 +4,9 @@
   "description": "Christian Hain's Website",
   "scripts": {
     "dev": "npx @11ty/eleventy --watch --serve --incremental",
-    "build": "rimraf public && npx @11ty/eleventy && vite build && rimraf public/.delete",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf public dist && npx @11ty/eleventy && vite build && node -e \"require('fs').cpSync('public', 'dist', { recursive: true })\"",
+    "deploy": "bash bin/deploy/deploy.sh",
+    "test": "bash bin/deploy/deploy.test.sh && ./bin/add-now-images/add_now_images.test.sh && ./bin/add-now-images/lib/process_images.test.sh && ./bin/add-now-images/lib/update_now_json.test.sh"
   },
   "author": "Christian Hain",
   "license": "UNLICENSED",

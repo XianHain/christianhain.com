@@ -58,7 +58,7 @@
       <section class="blog">
         <div class="blog__content">
           <div class="blog__entries">
-            {% for item in pagination.items %}
+            {% for item in collections.blog limit: 1 %}
 
               {% capture portalWindowContentInScreen %}
                 <div class="blog-entry__content">
