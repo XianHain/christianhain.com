@@ -16,7 +16,7 @@ async function renderHomepageHero(now) {
   return liquid.parseAndRender(homepageHeroTemplate, { now });
 }
 
-function initializePolaroid() {
+function initializePolaroid({ image = false, imageWidth = 0, imageHeight = 0, imageLoaded = false } = {}) {
   const customElements = new Map();
   const observers = [];
 
@@ -28,6 +28,10 @@ function initializePolaroid() {
       this.attributes = new Map();
       this.style = { setProperty() {} };
       this.textContent = '';
+      this.listeners = new Map();
+      this.complete = imageLoaded;
+      this.naturalWidth = imageWidth;
+      this.naturalHeight = imageHeight;
     }
 
     setAttribute(name, value) {
@@ -57,6 +61,13 @@ function initializePolaroid() {
       return child;
     }
 
+    insertBefore(child, reference) {
+      child.parentElement?.removeChild(child);
+      child.parentElement = this;
+      this.children.splice(this.children.indexOf(reference), 0, child);
+      return child;
+    }
+
     removeChild(child) {
       this.children = this.children.filter((candidate) => candidate !== child);
       child.parentElement = null;
@@ -64,7 +75,40 @@ function initializePolaroid() {
     }
 
     querySelector(selector) {
-      return selector === 'figure' ? this.children.find((child) => child.tagName === 'figure') ?? null : null;
+      const tags = selector.split(' ').map((tag) => tag.toLowerCase());
+      const findDescendant = (element, tagName) => {
+        for (const child of element.children) {
+          if (child.tagName === tagName) {
+            return child;
+          }
+          const descendant = findDescendant(child, tagName);
+          if (descendant) {
+            return descendant;
+          }
+        }
+        return null;
+      };
+
+      if (tags.length === 1) {
+        return findDescendant(this, tags[0]);
+      }
+
+      const ancestor = this.querySelector(tags[0]);
+      return ancestor?.querySelector(tags.slice(1).join(' ')) ?? null;
+    }
+
+    addEventListener(type, listener) {
+      const listeners = this.listeners.get(type) ?? new Set();
+      listeners.add(listener);
+      this.listeners.set(type, listeners);
+    }
+
+    removeEventListener(type, listener) {
+      this.listeners.get(type)?.delete(listener);
+    }
+
+    dispatchEvent({ type }) {
+      this.listeners.get(type)?.forEach((listener) => listener());
     }
   }
 
@@ -98,13 +142,39 @@ function initializePolaroid() {
 
   const Polaroid = customElements.get('xian-polaroid');
   const polaroid = new Polaroid();
-  polaroid.appendChild(new FakeElement('figure'));
+  const figure = new FakeElement('figure');
+  polaroid.appendChild(figure);
+  let picture = null;
+  let imageElement = null;
 
-  return { polaroid, observers };
+  if (image) {
+    picture = new FakeElement('picture');
+    imageElement = new FakeElement('img');
+    figure.appendChild(picture);
+    picture.appendChild(imageElement);
+    imageElement.complete = imageLoaded;
+    imageElement.naturalWidth = imageWidth;
+    imageElement.naturalHeight = imageHeight;
+  }
+
+  return { polaroid, observers, figure, picture, image: imageElement };
 }
 
 function getTimestamp(polaroid) {
-  return polaroid.children.find((child) => child.getAttribute('slot') === 'timestamp') ?? null;
+  const findTimestamp = (element) => {
+    for (const child of element.children) {
+      if (child.getAttribute('slot') === 'timestamp') {
+        return child;
+      }
+      const timestamp = findTimestamp(child);
+      if (timestamp) {
+        return timestamp;
+      }
+    }
+    return null;
+  };
+
+  return findTimestamp(polaroid);
 }
 
 test('formats timestamp attributes as timezone-stable abbreviated dates', () => {
@@ -177,11 +247,12 @@ test('omits missing or invalid timestamps', () => {
 });
 
 test('updates and removes the generated timestamp when its attribute changes', () => {
-  const { polaroid } = initializePolaroid();
+  const { polaroid } = initializePolaroid({ image: true, imageWidth: 1200, imageHeight: 800, imageLoaded: true });
   polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
   polaroid.connectedCallback();
 
   const time = getTimestamp(polaroid);
+  const wrapper = time.parentElement;
   assert.ok(time);
   assert.equal(time.textContent, "NOV 18 '26");
 
@@ -196,6 +267,7 @@ test('updates and removes the generated timestamp when its attribute changes', (
 
   polaroid.setAttribute('timestamp', '2026-12-31T23-59-59Z');
   assert.equal(getTimestamp(polaroid).textContent, "DEC 31 '26");
+  assert.equal(getTimestamp(polaroid).parentElement, wrapper);
 
   polaroid.removeAttribute('timestamp');
   assert.equal(getTimestamp(polaroid), null);
@@ -209,8 +281,84 @@ test('does not duplicate the timestamp when the element reconnects', () => {
 
   polaroid.connectedCallback();
 
-  assert.equal(polaroid.children.filter((child) => child.getAttribute('slot') === 'timestamp').length, 1);
+  assert.equal(polaroid.querySelector('time'), time);
   assert.equal(getTimestamp(polaroid), time);
+});
+
+test('positions a loaded landscape image timestamp at the bottom-right', () => {
+  const { polaroid, picture } = initializePolaroid({ image: true, imageWidth: 1200, imageHeight: 800, imageLoaded: true });
+  polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
+  polaroid.connectedCallback();
+
+  const time = getTimestamp(polaroid);
+  const wrapper = time.parentElement;
+  assert.equal(wrapper.tagName, 'div');
+  assert.equal(wrapper.getAttribute('class'), 'xian-polaroid__image-wrapper');
+  assert.equal(picture.parentElement, wrapper);
+  assert.equal(wrapper.getAttribute('data-orientation'), 'landscape');
+  assert.equal(time.getAttribute('slot'), 'timestamp');
+});
+
+test('positions portrait timestamps at the bottom-left and updates orientation after image reloads', () => {
+  const { polaroid, image } = initializePolaroid({ image: true, imageWidth: 600, imageHeight: 900, imageLoaded: true });
+  polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
+  polaroid.connectedCallback();
+
+  const time = getTimestamp(polaroid);
+  const wrapper = time.parentElement;
+  assert.equal(wrapper.getAttribute('data-orientation'), 'portrait');
+
+  image.naturalWidth = 1200;
+  image.naturalHeight = 800;
+  image.dispatchEvent({ type: 'load' });
+
+  assert.equal(wrapper.getAttribute('data-orientation'), 'landscape');
+});
+
+test('waits for image dimensions and treats square images as landscape', () => {
+  const { polaroid, image } = initializePolaroid({ image: true });
+  polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
+  polaroid.connectedCallback();
+
+  const time = getTimestamp(polaroid);
+  const wrapper = time.parentElement;
+  assert.equal(wrapper.getAttribute('data-orientation'), null);
+
+  image.complete = true;
+  image.naturalWidth = 800;
+  image.naturalHeight = 800;
+  image.dispatchEvent({ type: 'load' });
+
+  assert.equal(wrapper.getAttribute('data-orientation'), 'landscape');
+});
+
+test('removes image load listeners on disconnect and restores them on reconnect', () => {
+  const { polaroid, image } = initializePolaroid({ image: true });
+  polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
+  polaroid.connectedCallback();
+  const wrapper = getTimestamp(polaroid).parentElement;
+
+  assert.equal(image.listeners.get('load').size, 1);
+  polaroid.disconnectedCallback();
+  assert.equal(image.listeners.get('load').size, 0);
+
+  polaroid.connectedCallback();
+  assert.equal(image.listeners.get('load').size, 1);
+  image.complete = true;
+  image.naturalWidth = 900;
+  image.naturalHeight = 1200;
+  image.dispatchEvent({ type: 'load' });
+
+  assert.equal(getTimestamp(polaroid).parentElement, wrapper);
+  assert.equal(wrapper.getAttribute('data-orientation'), 'portrait');
+});
+
+test('keeps timestamps unpositioned when no image is present', () => {
+  const { polaroid } = initializePolaroid();
+  polaroid.setAttribute('timestamp', '2026-11-18T10-02-53Z');
+  polaroid.connectedCallback();
+
+  assert.equal(getTimestamp(polaroid).parentElement, polaroid);
 });
 
 test('passes each /now image ID to the component timestamp attribute', () => {
@@ -245,16 +393,18 @@ test('omits the homepage timestamp when there is no latest image', async () => {
   assert.doesNotMatch(output, /slot="timestamp"/);
 });
 
-test('styles an optional timestamp slot as vertical glowing MonoLisa text', () => {
+test('styles landscape and portrait timestamps along their image edges', () => {
   const timestampStyle = polaroidScript.match(
-    /xian-polaroid > \[slot="timestamp"\] \{([\s\S]*?)\n        \}/
+    /\.xian-polaroid__image-wrapper > \[slot="timestamp"\] \{([\s\S]*?)\n        \}/
   )?.[1];
 
   assert.ok(timestampStyle, 'Expected the polaroid component to style its timestamp slot');
   assert.match(polaroidScript, /xian-polaroid \{[\s\S]*?position: relative;/);
+  assert.match(polaroidScript, /xian-polaroid > \[slot="timestamp"\],[\s\S]*?display: none;/);
   assert.match(timestampStyle, /color: hsl\(32, 100%, 56%\);/);
   assert.match(timestampStyle, /font-family: var\(--monolisa\), monospace;/);
   assert.match(timestampStyle, /position: absolute;/);
   assert.match(timestampStyle, /text-shadow: 0 0 \.35em hsla\(32, 100%, 56%, \.8\);/);
-  assert.match(timestampStyle, /writing-mode: vertical-rl;/);
+  assert.match(polaroidScript, /data-orientation="landscape"[\s\S]*?bottom: 1em;[\s\S]*?right: 1em;[\s\S]*?writing-mode: horizontal-tb;/);
+  assert.match(polaroidScript, /data-orientation="portrait"[\s\S]*?bottom: 1em;[\s\S]*?left: 1em;[\s\S]*?writing-mode: vertical-rl;/);
 });

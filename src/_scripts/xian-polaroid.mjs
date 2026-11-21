@@ -6,6 +6,9 @@ class XianPolaroid extends HTMLElement {
   constructor() {
     super();
     this._timestampElement = null;
+    this._imageElement = null;
+    this._imageWrapper = null;
+    this._handleImageLoad = () => this._updateImageOrientation();
   }
 
   attributeChangedCallback(name) {
@@ -47,7 +50,12 @@ class XianPolaroid extends HTMLElement {
     const formattedTimestamp = this._formatTimestamp(timestamp);
     let time = this._timestampElement;
 
-    if (time?.parentElement !== this) {
+    let parent = time?.parentElement;
+    while (parent && parent !== this) {
+      parent = parent.parentElement;
+    }
+
+    if (time && parent !== this) {
       time = null;
       this._timestampElement = null;
     }
@@ -56,17 +64,68 @@ class XianPolaroid extends HTMLElement {
       if (!time) {
         time = document.createElement('time');
         time.setAttribute('slot', 'timestamp');
-        this.appendChild(time);
         this._timestampElement = time;
       }
 
+      const container = this._imageWrapper ?? this;
+      if (time.parentElement !== container) {
+        container.appendChild(time);
+      }
       time.setAttribute('datetime', formattedTimestamp.date);
       time.setAttribute('title', formattedTimestamp.title);
       time.textContent = formattedTimestamp.display;
     } else if (time) {
-      this.removeChild(time);
+      time.parentElement.removeChild(time);
       this._timestampElement = null;
     }
+  }
+
+  _syncImage() {
+    const image = this.querySelector('figure img');
+
+    if (this._imageElement !== image) {
+      this._imageElement?.removeEventListener('load', this._handleImageLoad);
+      this._imageElement = image;
+      this._imageElement?.addEventListener('load', this._handleImageLoad);
+    }
+
+    if (!image) {
+      this._imageWrapper = null;
+      if (this._timestampElement && this._timestampElement.parentElement !== this) {
+        this.appendChild(this._timestampElement);
+      }
+      return;
+    }
+
+    const photo = image.parentElement?.tagName === 'picture' ? image.parentElement : image;
+    let wrapper = photo.parentElement;
+
+    if (wrapper?.getAttribute('class') !== 'xian-polaroid__image-wrapper') {
+      wrapper = document.createElement('div');
+      wrapper.setAttribute('class', 'xian-polaroid__image-wrapper');
+      photo.parentElement.insertBefore(wrapper, photo);
+      wrapper.appendChild(photo);
+    }
+
+    this._imageWrapper = wrapper;
+    if (this._timestampElement && this._timestampElement.parentElement !== wrapper) {
+      wrapper.appendChild(this._timestampElement);
+    }
+    this._updateImageOrientation();
+  }
+
+  _updateImageOrientation() {
+    if (!this._imageElement || !this._imageWrapper) {
+      return;
+    }
+
+    const { naturalHeight, naturalWidth } = this._imageElement;
+    if (naturalWidth <= 0 || naturalHeight <= 0) {
+      this._imageWrapper.removeAttribute('data-orientation');
+      return;
+    }
+
+    this._imageWrapper.setAttribute('data-orientation', naturalWidth >= naturalHeight ? 'landscape' : 'portrait');
   }
 
   _injectStyles() {
@@ -95,16 +154,36 @@ class XianPolaroid extends HTMLElement {
           rotate: 0deg;
         }
 
-        xian-polaroid > [slot="timestamp"] {
+        .xian-polaroid__image-wrapper {
+          display: inline-block;
+          max-inline-size: 100%;
+          position: relative;
+          vertical-align: top;
+        }
+
+        xian-polaroid > [slot="timestamp"],
+        .xian-polaroid__image-wrapper > [slot="timestamp"] {
           color: hsl(32, 100%, 56%);
           font-family: var(--monolisa), monospace;
           font-size: .75em;
-          left: 1.5em;
+          display: none;
           line-height: 1;
           position: absolute;
           text-shadow: 0 0 .35em hsla(32, 100%, 56%, .8);
-          top: 50%;
-          transform: translateY(-50%) rotate(180deg);
+          white-space: nowrap;
+        }
+
+        .xian-polaroid__image-wrapper[data-orientation="landscape"] > [slot="timestamp"] {
+          bottom: 1em;
+          display: block;
+          right: 2em;
+          writing-mode: horizontal-tb;
+        }
+
+        .xian-polaroid__image-wrapper[data-orientation="portrait"] > [slot="timestamp"] {
+          bottom: 2em;
+          display: block;
+          left: 1em;
           writing-mode: vertical-rl;
         }
         
@@ -162,6 +241,7 @@ class XianPolaroid extends HTMLElement {
 
     this._injectStyles();
     this._syncTimestamp();
+    this._syncImage();
     this.style.setProperty('--xian-polaroid-rotation', '0deg');
 
     const observer = new IntersectionObserver(
@@ -181,6 +261,11 @@ class XianPolaroid extends HTMLElement {
     );
 
     observer.observe(this);
+  }
+
+  disconnectedCallback() {
+    this._imageElement?.removeEventListener('load', this._handleImageLoad);
+    this._imageElement = null;
   }
 }
 
