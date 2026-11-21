@@ -19,9 +19,14 @@ xian.now = xian.now || (function now() {
       const controls = document.querySelector('.now-gallery__controls');
       const previousButton = controls?.querySelector('[data-now-previous]');
       const nextButton = controls?.querySelector('[data-now-next]');
+      let previousScrollLeftMax = 0;
+
+      function isDesktopGallery() {
+        return window.matchMedia('(min-width: 769px)').matches;
+      }
 
       function getCurrentIndex() {
-        const desktop = window.matchMedia('(min-width: 769px)').matches;
+        const desktop = isDesktopGallery();
         const galleryBounds = gallery.getBoundingClientRect();
         const viewportCenter = desktop
           ? galleryBounds.left + gallery.clientWidth / 2
@@ -30,15 +35,54 @@ xian.now = xian.now || (function now() {
         return items.reduce((nearestIndex, item, index) => {
           const bounds = item.getBoundingClientRect();
           const nearestBounds = items[nearestIndex].getBoundingClientRect();
-          const distance = desktop
-            ? Math.abs(bounds.left + bounds.width / 2 - viewportCenter)
-            : Math.abs(bounds.top + bounds.height / 2 - viewportCenter);
-          const nearestDistance = desktop
-            ? Math.abs(nearestBounds.left + nearestBounds.width / 2 - viewportCenter)
-            : Math.abs(nearestBounds.top + nearestBounds.height / 2 - viewportCenter);
+          const itemCenter = desktop ? bounds.left + bounds.width / 2 : bounds.top + bounds.height / 2;
+          const nearestCenter = desktop
+            ? nearestBounds.left + nearestBounds.width / 2
+            : nearestBounds.top + nearestBounds.height / 2;
+          const distance = Math.abs(itemCenter - viewportCenter);
+          const nearestDistance = Math.abs(nearestCenter - viewportCenter);
 
           return distance < nearestDistance ? index : nearestIndex;
         }, 0);
+      }
+
+      function getScrollLeftMax() {
+        return Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+      }
+
+      function updateEndpointPadding() {
+        if (!isDesktopGallery()) {
+          gallery.style.removeProperty('--now-gallery-padding-start');
+          gallery.style.removeProperty('--now-gallery-padding-end');
+          previousScrollLeftMax = 0;
+          return;
+        }
+
+        const scrollLeftMax = getScrollLeftMax();
+
+        if (items.length === 0) {
+          previousScrollLeftMax = scrollLeftMax;
+          return;
+        }
+
+        const atStart = gallery.scrollLeft <= 1;
+        const atEnd = gallery.scrollLeft >= previousScrollLeftMax - 1
+          || gallery.scrollLeft >= scrollLeftMax - 1;
+        const firstItemWidth = items[0].offsetWidth;
+        const lastItemWidth = items[items.length - 1].offsetWidth;
+        const startPadding = Math.max(0, (gallery.clientWidth - firstItemWidth) / 2);
+        const endPadding = Math.max(0, (gallery.clientWidth - lastItemWidth) / 2);
+
+        gallery.style.setProperty('--now-gallery-padding-start', `${startPadding}px`);
+        gallery.style.setProperty('--now-gallery-padding-end', `${endPadding}px`);
+
+        if (atStart) {
+          gallery.scrollLeft = 0;
+        } else if (atEnd) {
+          gallery.scrollLeft = getScrollLeftMax();
+        }
+
+        previousScrollLeftMax = getScrollLeftMax();
       }
 
       function preloadItemsAround(index) {
@@ -56,32 +100,61 @@ xian.now = xian.now || (function now() {
         preloadItemsAround(currentIndex);
 
         if (previousButton && nextButton) {
-          previousButton.hidden = currentIndex === 0;
-          nextButton.hidden = currentIndex === items.length - 1;
+          if (controls) {
+            controls.hidden = !isDesktopGallery();
+          }
+          previousButton.hidden = gallery.scrollLeft <= 0;
+          nextButton.hidden = gallery.scrollLeft >= getScrollLeftMax();
+        } else if (controls) {
+          controls.hidden = true;
         }
       }
 
       function scrollToAdjacentItem(direction) {
+        if (!isDesktopGallery()) {
+          return;
+        }
         const currentIndex = getCurrentIndex();
         const targetIndex = currentIndex + direction;
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
-        if (targetIndex >= 0 && targetIndex < items.length) {
+        if (direction < 0 && currentIndex === 0 && gallery.scrollLeft > 0) {
+          gallery.scrollTo({ left: 0, behavior });
+        } else if (direction > 0 && currentIndex === items.length - 1 && gallery.scrollLeft < getScrollLeftMax()) {
+          gallery.scrollTo({ left: getScrollLeftMax(), behavior });
+        } else if (targetIndex >= 0 && targetIndex < items.length) {
           preloadItemsAround(targetIndex);
           items[targetIndex].scrollIntoView({
             block: 'nearest',
             inline: 'center',
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+            behavior,
           });
         }
       }
 
+      updateEndpointPadding();
       updateCarouselState();
       gallery.addEventListener('scroll', updateCarouselState);
       window.addEventListener('scroll', updateCarouselState, { passive: true });
-      window.addEventListener('resize', updateCarouselState);
+      window.addEventListener('resize', () => {
+        updateEndpointPadding();
+        updateCarouselState();
+      });
+
+      if (items.length > 0 && typeof ResizeObserver !== 'undefined') {
+        const endpointObserver = new ResizeObserver(() => {
+          updateEndpointPadding();
+          updateCarouselState();
+        });
+        endpointObserver.observe(items[0]);
+
+        if (items.length > 1) {
+          endpointObserver.observe(items[items.length - 1]);
+        }
+      }
 
       if (items.length >= 2 && controls && previousButton && nextButton) {
-        controls.hidden = false;
+        controls.hidden = !isDesktopGallery();
         previousButton.addEventListener('click', () => scrollToAdjacentItem(-1));
         nextButton.addEventListener('click', () => scrollToAdjacentItem(1));
       } else if (controls) {
@@ -94,10 +167,10 @@ xian.now = xian.now || (function now() {
     window.scrollTo(0, 0);
 
     const firstItem = document.querySelector('.now-gallery__item');
-    if (firstItem && window.matchMedia('(min-width: 769px)').matches) {
+    if (firstItem) {
       firstItem.scrollIntoView({
         block: 'nearest',
-        inline: 'center',
+        inline: window.matchMedia('(min-width: 769px)').matches ? 'center' : 'nearest',
         behavior: 'instant'
       });
     }
