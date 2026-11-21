@@ -178,22 +178,27 @@
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 40rem;
+  max-width: min(40rem, 60vh);
+  aspect-ratio: 5/4;
+  container-type: size;
 
   xian-polaroid {
     --xian-polaroid-rotation: -2deg;
     box-sizing: border-box;
     margin: 0;
-    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
 
     @media (max-width: 59.999rem) {
       rotate: 0deg;
     }
 
     img {
-      width: 100%;
-      height: auto;
       display: block;
+      width: auto;
+      height: auto;
+      max-width: calc(100cqw - 1.125em);
+      max-height: calc(100cqh - 1.125em);
     }
   }
 }
