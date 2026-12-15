@@ -2,8 +2,260 @@
   "jsonapi": {
     "version": "1.1"
   },
-  "lastmod": "2026-11-18T10:11:29Z",
+  "lastmod": "2026-12-15T20:13:46Z",
   "data": [
+    {
+      "type": "images",
+      "id": "2026-12-15T14-11-14Z",
+      "attributes": {
+        "alt": "A printed introduction to the agent development lifecycle",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-15T14-11-14Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-15T14-11-14Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-14T10-29-17Z",
+      "attributes": {
+        "alt": "A remote control resting on a wrapped shipping box",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-14T10-29-17Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-14T10-29-17Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-13T14-10-06Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-13T14-10-06Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-13T14-10-06Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-12T23-55-03Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-12T23-55-03Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-12T23-55-03Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-11T16-06-51Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-11T16-06-51Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-11T16-06-51Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-10T15-09-58Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-10T15-09-58Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-10T15-09-58Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-09T23-17-09Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-09T23-17-09Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-09T23-17-09Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-08T00-41-02Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-08T00-41-02Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-08T00-41-02Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-07T22-05-45Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-07T22-05-45Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-07T22-05-45Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-06T17-41-33Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-06T17-41-33Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-06T17-41-33Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-05T16-38-54Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T16-38-54Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T16-38-54Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-05T02-30-24Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T02-30-24Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T02-30-24Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-04T19-15-00Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-04T19-15-00Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-04T19-15-00Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-03T22-36-02Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-03T22-36-02Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-03T22-36-02Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-02T19-49-17Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-02T19-49-17Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-02T19-49-17Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-01T18-53-54Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-01T18-53-54Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-01T18-53-54Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-30T20-29-05Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-30T20-29-05Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-30T20-29-05Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-29T18-27-53Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-29T18-27-53Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-29T18-27-53Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-28T13-26-12Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-28T13-26-12Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-28T13-26-12Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-27T13-25-19Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-27T13-25-19Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-27T13-25-19Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-26T20-22-16Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-26T20-22-16Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-26T20-22-16Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-25T18-56-32Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-25T18-56-32Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-25T18-56-32Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-24T15-38-21Z",
+      "attributes": {
+        "alt": "new_image",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-24T15-38-21Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-24T15-38-21Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-23T10-14-56Z",
+      "attributes": {
+        "alt": "Several herbs in glass jars on a sink windowsill",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-23T10-14-56Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-23T10-14-56Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-22T17-11-44Z",
+      "attributes": {
+        "alt": "Red Volkswagen steering wheel",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-22T17-11-44Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-22T17-11-44Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-21T20-50-25Z",
+      "attributes": {
+        "alt": "7-day candle in front of an analog clock that reads 8:51:39",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-21T20-50-25Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-21T20-50-25Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-20T23-44-24Z",
+      "attributes": {
+        "alt": "Good 'ol mirror selfie",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-20T23-44-24Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-20T23-44-24Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-11-19T22-00-24Z",
+      "attributes": {
+        "alt": "\"Death Becomes Her\" at the Fox Theatre",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-19T22-00-24Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-19T22-00-24Z.avif"
+      }
+    },
     {
       "type": "images",
       "id": "2026-11-18T10-02-53Z",
