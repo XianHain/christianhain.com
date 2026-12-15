@@ -9,6 +9,7 @@
   overflow-x: hidden;
 
   .header {
+    --header-logo-primary-color: light-dark(var(--black), var(--blue-dusty));
     --header-logo-secondary-color: light-dark(var(--pink-bright), var(--pink-mid));
     --header-bar-color: light-dark(hsl(0, 0%, 100%), hsl(215, 33%, 10%));
     --header-bar-color-alpha0: light-dark(hsla(0, 0%, 100%, 0), hsla(215, 33%, 10%, 0%));
