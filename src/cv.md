@@ -2,11 +2,11 @@
 layout: layouts/cv/cv.liquid
 pageName: cv
 headTitle: "Curriculum Vitae"
-headDescription: "15+ years in web U.I. design, U.X. enhancement, and team building. Expert in e-commerce, enterprise site redesigns, and development best practices."
+headDescription: "16+ years in web U.I. design, U.X. enhancement, and team building. Certified Scrum Professional® - Developer with expertise in e-commerce, enterprise site redesigns, and development best practices."
 menuTypes: ["utility"]
 footerTypes: ["acsd", "webby", "vpat", "written-by-human"]
 
-lastmod: Thu Jul 23 2026 17:39:00 GMT-0400
+lastmod: 2026-12-20T16:17:00Z
 
 canonical: "https://www.christianhain.com/cv/"
 ---
@@ -169,7 +169,8 @@ canonical: "https://www.christianhain.com/cv/"
       </p>
       <h3 class="cv-section-header">Certifications</h3>
       <p class="cv-p">
-        <a href="#scrum-developer" title="Jump to certifications section">Advanced-Certified Scrum Developer</a>, 2023&ndash;2027
+        <a href="#scrum-developer" title="Jump to certifications section">Certified Scrum Professional&reg; - Developer (CSP&reg;-D)</a>,
+        2026&ndash;2028
       </p>
     </div>
   </div>
@@ -637,22 +638,45 @@ canonical: "https://www.christianhain.com/cv/"
     </dl>
   </div>
   <a id="scrum-developer"></a>
-  <h3 class="cv-section-header cv-section-header--margin">Advanced-Certified Scrum Developer&reg; (A-CSD&reg;)</h3>
-  <p>The <a rel="nofollow" href="https://www.scrumalliance.org/get-certified/developer-track/advanced-certified-scrum-developer" title="Advanced-Certified Scrum Developer&reg; Landing Page" target="_blank"><abbr title="Advanced-Certified Scrum Developer">A-CSD</abbr> from Scrum Alliance, Inc.</a>
-    certifies an advanced understanding of the Scrum framework and Agile
-    principles, and is evidence of engineering skills and enhanced team
-    collaboration in an agile environment.</p>
+  <h3 class="cv-section-header cv-section-header--margin">Certified Scrum Professional&reg; - Developer (CSP&reg;-D)</h3>
+  <p>The <a rel="nofollow" href="https://www.scrumalliance.org/get-certified/developer-track/certified-scrum-professional-for-developers" title="Certified Scrum Professional - Developer Landing Page" target="_blank"><abbr title="Certified Scrum Professional - Developer">CSP-D</abbr> from Scrum Alliance, Inc.</a>
+    is the highest level of certification in Scrum Alliance's developer track,
+    recognizing technical excellence, collaboration, and agile leadership.</p>
   <div class="cv-award-details">
     <div class="cv-award-details__badges">
-      <a rel="_nofollow" href="https://badgecert.com/bc/html/groupbadges.html?k=U1U5Z1BhdlF0Nys4K0VVa2NUOVNMems0cTkybW0yb2Q" title="CSD BadgeCert Verification" target="_blank"><img alt="CSD Badge" src="https://badgecert.com/bc/html/img/badges/generated/badge-7230.png" width="175" height="175"></a>
-      <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2148100-advcsd" title="A-CSD BadgeCert Verification" target="_blank"><img alt="A-CSD Badge" src="https://www.scrumalliance.org/badges/sa-adv_csd-600.png" width="175" height="175"></a>
+      <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/1884423-csd" title="CSD Verification" target="_blank">
+        <img alt="CSD Badge" src="https://badgecert.com/bc/html/img/badges/generated/badge-7230.png" width="175" height="175">
+      </a>
+      <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2148100-advcsd" title="A-CSD BadgeCert Verification" target="_blank">
+        <img alt="A-CSD Badge" src="https://www.scrumalliance.org/badges/sa-adv_csd-600.png" width="175" height="175">
+      </a>
+      <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2231603-cspd" title="CSP-D BadgeCert Verification" target="_blank">
+        <img alt="Certified Scrum Professional - Developer (CSP-D) Badge" src="https://www.scrumalliance.org/badges/sa-csp_d-600.png" width="175" height="175">
+      </a>
     </div>
     <dl class="cv-award-details__specs cv-details cv-details--tight">
+      <dt class="cv-details__title">CSP-D verification</dt>
+      <dd>
+        <a rel="_nofollow" href="https://www.scrumalliance.org/members/1602773" title="Christian Hain's Scrum Alliance Member Profile" target="_blank">Scrum Alliance member profile</a>
+      </dd>
       <dt class="cv-details__title">Badge IDs</dt>
-      <dd><a rel="_nofollow" href="https://badgecert.com/bc/html/groupbadges.html?k=U1U5Z1BhdlF0Nys4K0VVa2NUOVNMems0cTkybW0yb2Q" title="CSD BadgeCert Verification" target="_blank"><abbr title="Certified Scrum Developer">CSD.</abbr>: 1884423</a></dd>
-      <dd><a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2148100-advcsd" title="A-CSD BadgeCert Verification" target="_blank"><abbr title="Advanced-Certified Scrum Developer">A-CSD</abbr>: 2148100</a></dd>
+      <dd>
+        <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/1884423-csd" title="CSD Verification" target="_blank">
+          <abbr title="Certified Scrum Developer">CSD</abbr>: 1884423
+        </a>
+      </dd>
+      <dd>
+        <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2148100-advcsd" title="A-CSD Verification" target="_blank">
+          <abbr title="Advanced Certified Scrum Developer">A-CSD</abbr>: 2148100
+        </a>
+      </dd>
+      <dd>
+        <a rel="_nofollow" href="https://certification.scrumalliance.org/accounts/1602773-christian-hain/certifications/2231603-cspd" title="CSP-D Verification" target="_blank">
+          <abbr title="Certified Scrum Proessional - Developer">CSP-D</abbr>: 2231603
+        </a>
+      </dd>
       <dt class="cv-details__title">Years Certified</dt>
-      <dd>2023&ndash;2027</dd>
+      <dd>2023&ndash;2028</dd>
     </dl>
   </div>
 </section>

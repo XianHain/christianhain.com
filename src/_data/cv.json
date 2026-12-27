@@ -140,18 +140,19 @@
       "certifications": {
         "meta": {
           "description": {
-            "text": "The A-CSD from Scrum Alliance, Inc. certifies an advanced understanding of the Scrum framework and Agile principles, and is evidence of engineering skills and enhanced team collaboration in an agile environment.",
+            "text": "The Certified Scrum Professional® - Developer (CSP®-D) is the highest level of certification in Scrum Alliance's developer track, recognizing technical excellence, collaboration, and agile leadership.",
             "links": [
               {
-                "text": "A-CSD from Scrum Alliance, Inc.",
-                "href": "https://www.scrumalliance.org/get-certified/developer-track/advanced-certified-scrum-developer",
-                "title": "Advanced-Certified Scrum Developer® Landing Page",
+                "text": "CSP-D from Scrum Alliance, Inc.",
+                "href": "https://www.scrumalliance.org/get-certified/developer-track/certified-scrum-professional-for-developers",
+                "title": "Certified Scrum Professional - Developer Landing Page",
                 "target": "_blank"
               }
             ]
           }
         },
         "data": [
+          { "type": "certification", "id": "csp-d" },
           { "type": "certification", "id": "a-csd" },
           { "type": "certification", "id": "csd" }
         ]
@@ -1632,6 +1633,22 @@
         "image": {
           "url": "https://assets.christianhain.com/images/webby-honoree-2013.webp",
           "alt": "2013 Webby Award Honoree Badge",
+          "width": 175,
+          "height": 175
+        }
+      }
+    },
+    {
+      "type": "certification",
+      "id": "csp-d",
+      "attributes": {
+        "name": "Certified Scrum Professional® - Developer (CSP®-D)",
+        "organization": "Scrum Alliance, Inc.",
+        "year": "2026-12–2028-12",
+        "url": "https://www.scrumalliance.org/members/1602773",
+        "image": {
+          "url": "https://www.scrumalliance.org/badges/sa-csp_d-600.png",
+          "alt": "Certified Scrum Professional - Developer (CSP-D) Badge",
           "width": 175,
           "height": 175
         }

@@ -11,8 +11,13 @@
             of the client or employer.
 
             {% if footerTypes contains "acsd" %}
-              "ADVANCED CERTIFIED SCRUM DEVELOPER&reg;" (or "A-CSD&reg;") is a registered
-              mark of Scrum Alliance, Inc. Any unauthorized use is strictly
+              "CERTIFIED SCRUM PROFESSIONAL&reg; - DEVELOPER" (or "CSP&reg;-D")
+              {% if pageName == "cv" %}
+                , "ADVANCED CERTIFIED SCRUM DEVELOPER&trade;" (or "A-CSD&reg;") and
+                "CERTIFIED SCRUM DEVELOPER&reg;" (or "CSD&reg;")
+              {% endif %}
+              {% if pageName == "cv" %} are marks{% else %} is a mark{% endif %}
+              of Scrum Alliance, Inc. Any unauthorized use is strictly
               prohibited.
             {% endif %}
 
