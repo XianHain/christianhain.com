@@ -2,8 +2,125 @@
   "jsonapi": {
     "version": "1.1"
   },
-  "lastmod": "2026-12-15T20:13:46Z",
+  "lastmod": "2026-12-28T20:21:22Z",
   "data": [
+    {
+      "type": "images",
+      "id": "2026-12-27T19-27-19Z",
+      "attributes": {
+        "alt": "A blurry close-up mostly obscured by a finger",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-27T19-27-19Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-27T19-27-19Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-26T18-48-05Z",
+      "attributes": {
+        "alt": "A blue-and-white robe draped over a chair beside a cluttered dining table",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-26T18-48-05Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-26T18-48-05Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-25T13-59-45Z",
+      "attributes": {
+        "alt": "Two Christmas cards on a shelf, one featuring a family photo",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-25T13-59-45Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-25T13-59-45Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-24T14-00-17Z",
+      "attributes": {
+        "alt": "A crowded clothes rack in front of a floral curtain",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-24T14-00-17Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-24T14-00-17Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-23T13-58-49Z",
+      "attributes": {
+        "alt": "A close-up selfie showing one eye above a black phone",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-23T13-58-49Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-23T13-58-49Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-22T20-57-10Z",
+      "attributes": {
+        "alt": "A roasting pan filled with vegetables, lemon slices, and fresh herbs",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-22T20-57-10Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-22T20-57-10Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-22T17-14-22Z",
+      "attributes": {
+        "alt": "Red carnations and greenery arranged in a textured vase",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-22T17-14-22Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-22T17-14-22Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-21T21-19-36Z",
+      "attributes": {
+        "alt": "Two seasoned raw steaks topped with thyme on a white plate",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-21T21-19-36Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-21T21-19-36Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-20T14-01-06Z",
+      "attributes": {
+        "alt": "A thick slice of bread coated in a pale mixture in a stainless-steel bowl",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-20T14-01-06Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-20T14-01-06Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-19T12-13-53Z",
+      "attributes": {
+        "alt": "A golden-brown loaf cooling on a wire rack",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-19T12-13-53Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-19T12-13-53Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-18T21-18-40Z",
+      "attributes": {
+        "alt": "A signed portrait print propped on a stand beside a lamp",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-18T21-18-40Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-18T21-18-40Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-17T19-42-20Z",
+      "attributes": {
+        "alt": "Red carnations with water droplets among green stems",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-17T19-42-20Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-17T19-42-20Z.avif"
+      }
+    },
+    {
+      "type": "images",
+      "id": "2026-12-16T14-43-59Z",
+      "attributes": {
+        "alt": "A dark water bottle lying in striped sunlight",
+        "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-16T14-43-59Z.jpg",
+        "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-16T14-43-59Z.avif"
+      }
+    },
     {
       "type": "images",
       "id": "2026-12-15T14-11-14Z",
@@ -26,7 +143,7 @@
       "type": "images",
       "id": "2026-12-13T14-10-06Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Close-up of a hardwood floor",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-13T14-10-06Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-13T14-10-06Z.avif"
       }
@@ -35,7 +152,7 @@
       "type": "images",
       "id": "2026-12-12T23-55-03Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "An open refrigerator filled with milk, eggs, drinks, and covered dishes",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-12T23-55-03Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-12T23-55-03Z.avif"
       }
@@ -44,7 +161,7 @@
       "type": "images",
       "id": "2026-12-11T16-06-51Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A brown dog standing on a patterned rug",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-11T16-06-51Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-11T16-06-51Z.avif"
       }
@@ -53,7 +170,7 @@
       "type": "images",
       "id": "2026-12-10T15-09-58Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Seasoned pieces of meat browning in a pan",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-10T15-09-58Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-10T15-09-58Z.avif"
       }
@@ -62,7 +179,7 @@
       "type": "images",
       "id": "2026-12-09T23-17-09Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A ladder beside a window with a partially hung curtain",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-09T23-17-09Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-09T23-17-09Z.avif"
       }
@@ -71,7 +188,7 @@
       "type": "images",
       "id": "2026-12-08T00-41-02Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Chicken stew with carrots and peas, served with bread",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-08T00-41-02Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-08T00-41-02Z.avif"
       }
@@ -80,7 +197,7 @@
       "type": "images",
       "id": "2026-12-07T22-05-45Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A white towel hanging from an ornate bronze wall ring",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-07T22-05-45Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-07T22-05-45Z.avif"
       }
@@ -89,7 +206,7 @@
       "type": "images",
       "id": "2026-12-06T17-41-33Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A black kettle heating over a blue gas flame",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-06T17-41-33Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-06T17-41-33Z.avif"
       }
@@ -98,7 +215,7 @@
       "type": "images",
       "id": "2026-12-05T16-38-54Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A dim kitchen with wooden cabinets and sunlight through glass doors",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T16-38-54Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T16-38-54Z.avif"
       }
@@ -107,7 +224,7 @@
       "type": "images",
       "id": "2026-12-05T02-30-24Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A foggy street at night with a bike lane sign and glowing streetlights",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T02-30-24Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-05T02-30-24Z.avif"
       }
@@ -116,7 +233,7 @@
       "type": "images",
       "id": "2026-12-04T19-15-00Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A copper-colored cooking vessel containing orange broth and chunks of food",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-04T19-15-00Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-04T19-15-00Z.avif"
       }
@@ -125,7 +242,7 @@
       "type": "images",
       "id": "2026-12-03T22-36-02Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A brass candle sconce with red candles above framed artwork",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-03T22-36-02Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-03T22-36-02Z.avif"
       }
@@ -134,7 +251,7 @@
       "type": "images",
       "id": "2026-12-02T19-49-17Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Garlic, onions, and citrus on a kitchen counter beside knives and a fruit bowl",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-02T19-49-17Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-02T19-49-17Z.avif"
       }
@@ -143,7 +260,7 @@
       "type": "images",
       "id": "2026-12-01T18-53-54Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "An evergreen wreath with pinecones on a glass-paneled wooden door",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-01T18-53-54Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-12-01T18-53-54Z.avif"
       }
@@ -152,7 +269,7 @@
       "type": "images",
       "id": "2026-11-30T20-29-05Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A rust-colored curtain beside white blinds on an orange wall",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-30T20-29-05Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-30T20-29-05Z.avif"
       }
@@ -161,7 +278,7 @@
       "type": "images",
       "id": "2026-11-29T18-27-53Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Three game characters gather around a glowing device in a red-lit chamber",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-29T18-27-53Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-29T18-27-53Z.avif"
       }
@@ -170,7 +287,7 @@
       "type": "images",
       "id": "2026-11-28T13-26-12Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A street intersection beneath a graffiti-covered railroad overpass",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-28T13-26-12Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-28T13-26-12Z.avif"
       }
@@ -179,7 +296,7 @@
       "type": "images",
       "id": "2026-11-27T13-25-19Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "A Pokémon Unite selection screen featuring Holiday Style Goodra",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-27T13-25-19Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-27T13-25-19Z.avif"
       }
@@ -188,7 +305,7 @@
       "type": "images",
       "id": "2026-11-26T20-22-16Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "People gathered around a candlelit dinner table",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-26T20-22-16Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-26T20-22-16Z.avif"
       }
@@ -197,7 +314,7 @@
       "type": "images",
       "id": "2026-11-25T18-56-32Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Cranberries topped with sugar and citrus zest in a pan on the stove",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-25T18-56-32Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-25T18-56-32Z.avif"
       }
@@ -206,7 +323,7 @@
       "type": "images",
       "id": "2026-11-24T15-38-21Z",
       "attributes": {
-        "alt": "new_image",
+        "alt": "Pots and pans hanging from a crowded wire kitchen rack",
         "jpg": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-24T15-38-21Z.jpg",
         "avif": "https://assets.christianhain.com/images/pages/now/photo-gallery/2026-11-24T15-38-21Z.avif"
       }
